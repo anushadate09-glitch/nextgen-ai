@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Fundamentals | NextGen AI</title>
+  <meta name="description" content="NextGen AI: an interactive AI learning portal for high school students.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <noscript><div class="noscript">Please turn on JavaScript to save your progress and use the activities and quizzes.</div></noscript>
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="index.html">NextGen <span>AI</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="fundamentals.html" aria-current="page">Fundamentals</a>
+        <a href="tools.html">Tools</a>
+        <a href="ethics.html">Ethics</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+    <div class="xp-bar">
+      <span class="label" data-xp-label>Level: <strong>Explorer</strong> · 0 / 300 XP</span>
+      <div class="xp-track" data-xp-track role="progressbar" aria-label="Total XP" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0"><div class="xp-fill" data-xp-fill></div></div>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="hero compact">
+  <div class="quest-tag"><span class="num">1</span> Quest 1 · 100 XP</div>
+  <h1>AI <span class="hl">Fundamentals</span></h1>
+  <p class="lead">Learn what a model is, how it learns, and why a confident answer can still be wrong.</p>
+</section>
+
+<section class="section">
+  <div class="narrow">
+    <p class="eyebrow">Lessons · 10 XP each</p>
+    <h2>Three short lessons</h2>
+    <p>Open a lesson, read it, then mark it complete. You can do them in any order.</p>
+
+    <details class="lesson" data-item="q1-l1">
+      <summary><span class="num">1</span> What counts as AI? <span class="xp-chip">+10 XP</span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+        <p><strong>Artificial intelligence (AI)</strong> is the broad name for computer systems that do tasks we usually connect with human thinking, like recognizing speech, sorting photos or answering questions.</p>
+        <ul>
+          <li><strong>Machine learning</strong> is one way to build AI. Instead of a person writing every rule, the computer finds patterns in lots of examples.</li>
+          <li><strong>Generative AI</strong> is machine learning that makes new content: text, images, music or code. Chatbots like ChatGPT, Gemini and Claude are generative AI.</li>
+        </ul>
+        <p>So all generative AI is machine learning, and all machine learning is AI, but not the other way around. A calculator follows fixed rules and is not AI. A spam filter that learned from millions of emails is.</p>
+        <div class="tip"><strong>Quick check:</strong> Your phone unlocks when it sees your face. Is that AI? Yes. It learned what faces look like from examples, then matches yours.</div>
+        <button class="btn btn-purple" type="button" data-complete>Mark lesson complete (+10 XP)</button>
+      </div>
+    </details>
+
+    <details class="lesson" data-item="q1-l2">
+      <summary><span class="num">2</span> How a model learns <span class="xp-chip">+10 XP</span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+        <p>A <strong>model</strong> is the part of an AI system that has learned patterns. Building and using one happens in two stages:</p>
+        <ul>
+          <li><strong>Training:</strong> the model sees a huge amount of example data and slowly adjusts millions or billions of internal numbers until its guesses match the examples better.</li>
+          <li><strong>Inference:</strong> the trained model gets something new, like your question, and uses those learned patterns to produce an answer.</li>
+        </ul>
+        <p>A model can only be as good as its data. If the training data is old, it won't know recent events. If the data mostly shows one group of people, the model can be less accurate or unfair for others. This is called <strong>bias</strong>.</p>
+        <div class="tip"><strong>Think about it:</strong> If an image model was trained mostly on photos of doctors who are men, what might it draw when you ask for "a doctor"?</div>
+        <button class="btn btn-purple" type="button" data-complete>Mark lesson complete (+10 XP)</button>
+      </div>
+    </details>
+
+    <details class="lesson" data-item="q1-l3">
+      <summary><span class="num">3</span> How chatbots write <span class="xp-chip">+10 XP</span><span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="body">
+        <p>Chatbots break text into small pieces called <strong>tokens</strong> (whole words or parts of words). When they write, they repeatedly predict which token is most likely to come next, based on patterns from training.</p>
+        <p>That is why chatbot writing sounds smooth. But predicting likely words is not the same as checking facts. A chatbot can produce a sentence that sounds right and is completely wrong, like a fake quote or a book that doesn't exist. This is called a <strong>hallucination</strong>.</p>
+        <div class="tip"><strong>Rule of thumb:</strong> Treat a chatbot like a fast, confident classmate who sometimes makes things up. Useful for ideas, but check anything you plan to rely on.</div>
+        <p>In the activity below, you'll run a tiny model that works the same basic way.</p>
+        <button class="btn btn-purple" type="button" data-complete>Mark lesson complete (+10 XP)</button>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="narrow">
+    <p class="eyebrow">Activity · 30 XP</p>
+    <h2>Run a tiny language model</h2>
+    <p>This model learned from just 12 short sentences. It only knows which word tends to follow which. Pick a first word, then let it predict. Finish <strong>3 sentences</strong> to earn the XP.</p>
+
+    <div class="panel" id="tiny-model">
+      <label>1. Pick a first word</label>
+      <div class="chips">
+        <button class="chip" type="button" data-start="the">the</button>
+        <button class="chip" type="button" data-start="my">my</button>
+        <button class="chip" type="button" data-start="a">a</button>
+      </div>
+      <label>2. Watch it write</label>
+      <div class="output" data-output aria-live="polite"></div>
+      <p class="small" style="margin-bottom:.3rem">What the model thinks comes next:</p>
+      <div class="probs" data-probs></div>
+      <div class="row">
+        <button class="btn btn-purple" type="button" data-step disabled>Predict next word</button>
+        <button class="btn btn-ghost" type="button" data-finish disabled>Finish the sentence</button>
+      </div>
+      <p class="status">Sentences finished: <span data-count>0</span> / 3</p>
+      <div class="tip" data-reflect hidden>
+        <strong>What just happened?</strong> Did your model write something like "the moon is made of cheese" or "the sun is a planet"? Every word pair it used was in its training data, so the sentence sounds normal. But the model never checked if it was true. Big chatbots are far more advanced, but they can fail the same way.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="narrow">
+    <p class="eyebrow">Checkpoint quiz · 40 XP</p>
+    <h2>Check what you learned</h2>
+    <p>Get at least 3 of 4 right to pass. You can retry as many times as you want.</p>
+    <form class="panel quiz" data-item="q1-quiz" data-pass="3">
+      <fieldset data-answer="b">
+        <legend>1. Which best describes machine learning?</legend>
+        <label class="option"><input type="radio" name="f1" value="a"> A person types in every rule the computer follows</label>
+        <label class="option"><input type="radio" name="f1" value="b"> The computer finds patterns from many examples</label>
+        <label class="option"><input type="radio" name="f1" value="c"> A robot that moves on its own</label>
+        <p class="explain">Machine learning finds patterns in data instead of following hand-written rules.</p>
+      </fieldset>
+      <fieldset data-answer="a">
+        <legend>2. When a chatbot writes an answer, it is mainly…</legend>
+        <label class="option"><input type="radio" name="f2" value="a"> Predicting which token is likely to come next</label>
+        <label class="option"><input type="radio" name="f2" value="b"> Looking up a verified fact in a database</label>
+        <label class="option"><input type="radio" name="f2" value="c"> Copying one web page word for word</label>
+        <p class="explain">Chatbots generate text by predicting likely next tokens, which is why they can sound right and still be wrong.</p>
+      </fieldset>
+      <fieldset data-answer="c">
+        <legend>3. A chatbot gives you a quote with a source that doesn't exist. This is called…</legend>
+        <label class="option"><input type="radio" name="f3" value="a"> Training</label>
+        <label class="option"><input type="radio" name="f3" value="b"> Inference</label>
+        <label class="option"><input type="radio" name="f3" value="c"> A hallucination</label>
+        <p class="explain">Made-up information presented as fact is called a hallucination. Always check sources.</p>
+      </fieldset>
+      <fieldset data-answer="b">
+        <legend>4. A model was trained mostly on data from one group of people. What can happen?</legend>
+        <label class="option"><input type="radio" name="f4" value="a"> Nothing, because computers are neutral</label>
+        <label class="option"><input type="radio" name="f4" value="b"> It may be less accurate or unfair for other groups</label>
+        <label class="option"><input type="radio" name="f4" value="c"> It will refuse to answer questions</label>
+        <p class="explain">A model reflects its training data. Gaps in the data can lead to biased results.</p>
+      </fieldset>
+      <div class="row">
+        <button class="btn btn-purple" type="submit">Check my answers</button>
+        <button class="btn btn-ghost" type="button" data-retry>Try again</button>
+      </div>
+      <p class="status" aria-live="polite"></p>
+    </form>
+
+    <div class="panel next-quest" style="margin-top:2.5rem">
+      <div><strong>Next up:</strong> Quest 2, Tools and prompting</div>
+      <a class="btn btn-purple" href="tools.html">Go to quest 2 →</a>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrapf">
+      <p>NextGenAI is a student AI learning portal for grades 9–12. Your class rules come first.</p>
+      <p class="footer-links"><a href="about.html">About and credits</a><a href="#" data-doc="copyright">Copyright checklist</a><a href="#" data-doc="worklog">Work log</a></p>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
