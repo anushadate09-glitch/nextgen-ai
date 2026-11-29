@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script>try{var a=JSON.parse(localStorage.getItem("nextgenai-a11y")||"{}");for(var k in a)if(a[k])document.documentElement.classList.add("a11y-"+k)}catch(e){}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -16,13 +17,25 @@
   <header class="site-header">
     <div class="bar">
       <a class="logo" href="index.html">NextGen <span>AI</span></a>
-      <nav class="nav" aria-label="Main">
+      <div class="header-right">
+        <nav class="nav" aria-label="Main">
         <a href="index.html">Home</a>
         <a href="fundamentals.html">Fundamentals</a>
         <a href="tools.html">Tools</a>
         <a href="ethics.html" aria-current="page">Ethics</a>
         <a href="dashboard.html">Dashboard</a>
-      </nav>
+        <a href="glossary.html">Glossary</a>
+        </nav>
+        <button class="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility settings"><span aria-hidden="true">Aa</span> <span class="a11y-label" aria-hidden="true">Accessibility</span></button>
+      </div>
+      <div class="a11y-panel" id="a11y-panel" hidden>
+        <h2>Accessibility</h2>
+        <label class="switch"><span>Larger text<small>Makes all text bigger</small></span><input type="checkbox" data-a11y="large"></label>
+        <label class="switch"><span>High contrast<small>Darker text and stronger borders</small></span><input type="checkbox" data-a11y="contrast"></label>
+        <label class="switch"><span>Readable spacing<small>More space between letters and lines</small></span><input type="checkbox" data-a11y="spacing"></label>
+        <label class="switch"><span>Reduce motion<small>Turns off animations and confetti</small></span><input type="checkbox" data-a11y="calm"></label>
+        <button class="btn btn-ghost" type="button" data-a11y-reset>Reset to default</button>
+      </div>
     </div>
     <div class="xp-bar">
       <span class="label" data-xp-label>Level: <strong>Explorer</strong> · 0 / 300 XP</span>
@@ -236,7 +249,7 @@
   <footer class="site-footer">
     <div class="wrapf">
       <p>NextGenAI is a student AI learning portal for grades 9–12. Your class rules come first.</p>
-      <p class="footer-links"><a href="about.html">About and credits</a><a href="#" data-doc="copyright">Copyright checklist</a><a href="#" data-doc="worklog">Work log</a></p>
+      <p class="footer-links"><a href="teachers.html">Teacher guide</a><a href="about.html">About and credits</a><a href="#" data-doc="copyright">Copyright checklist</a><a href="#" data-doc="worklog">Work log</a></p>
     </div>
   </footer>
   <script src="js/app.js"></script>

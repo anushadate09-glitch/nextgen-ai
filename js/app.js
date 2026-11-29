@@ -27,12 +27,177 @@
       ["q3-quiz", "Checkpoint quiz", 40]
     ]}
   ];
+  var PAGE_HREF = { fundamentals: "fundamentals.html", tools: "tools.html", ethics: "ethics.html", glossary: "glossary.html" };
   var MAX_XP = 300;
   var LEVELS = [[0, "Explorer"], [100, "Builder"], [200, "Navigator"], [300, "AI Scholar"]];
   var KEY = "nextgenai-progress-v1";
 
   var XP_OF = {};
   QUESTS.forEach(function (q) { q.items.forEach(function (it) { XP_OF[it[0]] = it[2]; }); });
+
+
+  /* ---------- Glossary data ---------- */
+  var GLOSSARY = [
+    { t: "AI detector", a: ["detector", "detectors", "ai detectors"], d: "A tool that guesses whether text was written by AI. Detectors are unreliable: they can flag human writing and miss AI writing, so a score is not proof.", q: "ethics" },
+    { t: "Algorithm", d: "A set of step-by-step instructions a computer follows to solve a problem. Machine learning uses algorithms to find patterns in data.", q: "fundamentals" },
+    { t: "Artificial intelligence (AI)", a: ["artificial intelligence", "ai"], d: "Computer systems that do tasks we usually connect with human thinking, like recognizing speech, sorting photos or answering questions.", q: "fundamentals" },
+    { t: "Bias", d: "When an AI system's results are unfair or less accurate for some groups, often because its training data left people out or reflected stereotypes.", q: "fundamentals" },
+    { t: "Chatbot", a: ["chatbots"], d: "An AI tool you talk to by typing or speaking. Most chatbots today are built on large language models.", q: "tools" },
+    { t: "Citation", a: ["cite"], d: "A note saying where words or ideas came from. If you use AI-generated content, cite the tool, your prompt and the date.", q: "ethics" },
+    { t: "Context", d: "Background you give an AI tool, such as your grade level or class, so its answer fits what you need.", q: "tools" },
+    { t: "Deepfake", d: "A fake image, video or audio clip made with AI to look or sound like a real person. Deepfakes can spread misinformation or harm people.", q: "ethics" },
+    { t: "Disclosure", a: ["disclose"], d: "Telling your teacher or reader how you used AI in your work, such as “I used a chatbot to brainstorm topics.”", q: "ethics" },
+    { t: "Generative AI", d: "AI that creates new content, such as text, images, music or code, based on patterns it learned. Chatbots and image generators are generative AI.", q: "fundamentals" },
+    { t: "Hallucination", d: "When an AI tool states something false as if it were true, like a fake quote, statistic or source.", q: "fundamentals" },
+    { t: "Inference", d: "When a trained model uses what it learned to respond to something new, like answering your question.", q: "fundamentals" },
+    { t: "Large language model (LLM)", a: ["large language model", "llm", "language model"], d: "A very large model trained on huge amounts of text to predict the next token. It's the technology behind most chatbots.", q: "fundamentals" },
+    { t: "Machine learning", d: "A way of building AI where the computer learns patterns from many examples instead of following rules a person wrote by hand.", q: "fundamentals" },
+    { t: "Model", d: "The part of an AI system that has learned patterns from data and uses them to make predictions or create content.", q: "fundamentals" },
+    { t: "Neural network", d: "A type of model made of layers of connected math units, loosely inspired by the brain. Most modern AI, including chatbots, uses neural networks.", q: "fundamentals" },
+    { t: "Parameters", d: "The internal numbers a model adjusts during training. Large models have billions of them.", q: "fundamentals" },
+    { t: "Privacy", d: "Keeping personal information safe. Don't type names, grades, health details, passwords or other private information into AI tools.", q: "ethics" },
+    { t: "Prompt", a: ["prompts"], d: "What you type or say to an AI tool. A clear prompt includes the task, topic, context, format and limits.", q: "tools" },
+    { t: "Token", a: ["tokens"], d: "A small piece of text, such as a whole word or part of one. Language models read and write text one token at a time.", q: "fundamentals" },
+    { t: "Training", d: "The stage where a model learns from example data by adjusting its parameters until its outputs match the examples better.", q: "fundamentals" },
+    { t: "Training data", a: ["data"], d: "The examples a model learns from. A model can only be as good, current and fair as its training data.", q: "fundamentals" }
+  ];
+  var QUEST_NAMES = { fundamentals: "AI Fundamentals", tools: "Tools and Prompting", ethics: "Ethical Use" };
+  function slug(t) { return t.toLowerCase().replace(/\(.*?\)/g, "").trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function findTerm(text) {
+    var k = text.toLowerCase().replace(/[.:,]$/, "").trim();
+    for (var i = 0; i < GLOSSARY.length; i++) {
+      var g = GLOSSARY[i];
+      if (g.t.toLowerCase() === k || slug(g.t) === slug(k) || (g.a && g.a.indexOf(k) !== -1)) return g;
+    }
+    return null;
+  }
+
+  /* ---------- Glossary page ---------- */
+  function initGlossary() {
+    var list = document.querySelector("[data-gl-list]");
+    if (!list) return;
+    var input = document.getElementById("gl-input");
+    var count = document.querySelector("[data-gl-count]");
+    var empty = document.querySelector("[data-gl-empty]");
+    var lettersEl = document.querySelector("[data-gl-letters]");
+    var sorted = GLOSSARY.slice().sort(function (a, b) { return a.t.localeCompare(b.t); });
+    list.innerHTML = sorted.map(function (g) {
+      var page = PAGE_HREF[g.q];
+      return '<article class="gl-item" id="term-' + slug(g.t) + '" data-letter="' + g.t[0].toUpperCase() + '">' +
+        "<h2>" + g.t + "</h2><p>" + g.d + "</p>" +
+        '<a class="gl-quest" href="' + page + '">Learn more in ' + QUEST_NAMES[g.q] + " →</a></article>";
+    }).join("");
+    var letters = [];
+    sorted.forEach(function (g) { var L = g.t[0].toUpperCase(); if (letters.indexOf(L) === -1) letters.push(L); });
+    lettersEl.innerHTML = letters.map(function (L) { return '<button type="button" class="chip" data-letter="' + L + '">' + L + "</button>"; }).join("");
+    lettersEl.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        input.value = "";
+        filter();
+        var first = list.querySelector('.gl-item[data-letter="' + b.getAttribute("data-letter") + '"]');
+        if (first) { first.scrollIntoView({ behavior: "smooth", block: "start" }); first.classList.add("flash"); setTimeout(function () { first.classList.remove("flash"); }, 1200); }
+      });
+    });
+    function filter() {
+      var q = input.value.toLowerCase().trim();
+      var shown = 0;
+      list.querySelectorAll(".gl-item").forEach(function (el) {
+        var match = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
+        el.hidden = !match;
+        if (match) shown++;
+      });
+      count.textContent = q ? shown + " of " + sorted.length + " terms" : sorted.length + " terms";
+      empty.hidden = shown !== 0;
+    }
+    input.addEventListener("input", filter);
+    filter();
+    // open a term from the link (#term-token)
+    var h = (location.hash || "").slice(1);
+    if (h.indexOf("term-") === 0) {
+      var el = document.getElementById(h);
+      if (el) { setTimeout(function () { el.scrollIntoView({ block: "start" }); el.classList.add("flash"); }, 50); }
+    }
+  }
+
+  /* ---------- Term popups inside lessons ---------- */
+  var openPop = null;
+  function closePop() {
+    if (openPop) { openPop.btn.setAttribute("aria-expanded", "false"); openPop.pop.remove(); openPop = null; }
+  }
+  function initTermPopups() {
+    var seen = {};
+    document.querySelectorAll(".lesson .body strong").forEach(function (st) {
+      if (st.closest(".tip") || st.children.length) return;
+      var g = findTerm(st.textContent);
+      if (!g || seen[g.t]) return;
+      seen[g.t] = true;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "term";
+      btn.textContent = st.textContent;
+      btn.setAttribute("aria-expanded", "false");
+      btn.title = "Show definition";
+      st.textContent = "";
+      st.appendChild(btn);
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (openPop && openPop.btn === btn) { closePop(); return; }
+        closePop();
+        var pop = document.createElement("span");
+        pop.className = "term-pop";
+        pop.setAttribute("role", "note");
+        pop.innerHTML = "<strong>" + g.t + "</strong>" + g.d + ' <a href="' + PAGE_HREF.glossary + "#term-" + slug(g.t) + '">Glossary →</a>';
+        st.appendChild(pop);
+        btn.setAttribute("aria-expanded", "true");
+        openPop = { btn: btn, pop: pop };
+      });
+    });
+    document.addEventListener("click", function (e) { if (openPop && !openPop.pop.contains(e.target)) closePop(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && openPop) { var b = openPop.btn; closePop(); b.focus(); } });
+  }
+
+  /* ---------- Accessibility menu ---------- */
+  var A11Y_KEY = "nextgenai-a11y";
+  function initA11y() {
+    var btn = document.querySelector(".a11y-btn");
+    var panel = document.getElementById("a11y-panel");
+    if (!btn || !panel) return;
+    var prefs = {};
+    try { prefs = JSON.parse(window.localStorage.getItem(A11Y_KEY) || "{}") || {}; } catch (e) {}
+    function apply() {
+      ["large", "contrast", "spacing", "calm"].forEach(function (k) {
+        document.documentElement.classList.toggle("a11y-" + k, !!prefs[k]);
+        var cb = panel.querySelector('[data-a11y="' + k + '"]');
+        if (cb) cb.checked = !!prefs[k];
+      });
+    }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) { var first = panel.querySelector("input"); if (first) first.focus(); }
+    });
+    panel.addEventListener("click", function (e) { e.stopPropagation(); });
+    document.addEventListener("click", function () { if (!panel.hidden) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+    });
+    panel.querySelectorAll("[data-a11y]").forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        prefs[cb.getAttribute("data-a11y")] = cb.checked;
+        try { window.localStorage.setItem(A11Y_KEY, JSON.stringify(prefs)); } catch (e) {}
+        apply();
+      });
+    });
+    var reset = panel.querySelector("[data-a11y-reset]");
+    if (reset) reset.addEventListener("click", function () {
+      prefs = {};
+      try { window.localStorage.removeItem(A11Y_KEY); } catch (e) {}
+      apply();
+    });
+    apply();
+  }
 
   /* ---------- Storage (wrapped: storage can be blocked) ---------- */
   var state = { done: {} };
@@ -495,6 +660,7 @@
 
   function confetti() {
     try {
+      if (document.documentElement.classList.contains("a11y-calm")) return;
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     } catch (e) {}
     var colors = ["#d6ff4d", "#ff9a7a", "#8fd8ff", "#4527c9", "#ffffff"];
@@ -617,6 +783,9 @@
     initCertificate();
     initSpotGame();
     initDocLinks();
+    initGlossary();
+    initTermPopups();
+    initA11y();
     renderAll();
   });
 })();
