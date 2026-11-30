@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Schibsted+Grotesk:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=1796012509">
+  <link rel="stylesheet" href="css/styles.css?v=1796013421">
   <script>try{var a=JSON.parse(localStorage.getItem("nextgenai-a11y")||"{}");for(var k in a)if(a[k])document.documentElement.classList.add("a11y-"+k)}catch(e){}</script>
 </head>
 <body>
@@ -49,17 +49,17 @@
     <div class="home-hero-copy">
       <p class="pill-tag">An AI learning portal for grades 9–12</p>
       <h1>Level up your <span class="hl rot" data-rotate="AI skills|prompt game|fact-checking|AI ethics">AI skills</span></h1>
-      <p class="lead">Learn how AI actually works, use it like a pro, and know when it's allowed. Three quests, 300 XP, zero sign-ups.</p>
+      <p class="lead">Learn how AI works, use it like a pro, and use it honestly.</p>
       <div class="actions">
-        <a class="btn btn-lime" href="fundamentals.html" data-next-quest>Start quest 1</a>
-        <a class="link-light" href="dashboard.html">See my progress</a>
+        <a class="btn btn-lime btn-xl" href="fundamentals.html" data-next-quest>Start quest 1</a>
+        <a class="btn btn-outline-light" href="dashboard.html">My progress</a>
       </div>
       <p class="resume" data-resume hidden><span data-resume-text></span></p>
       <dl class="hero-stats">
         <div><dt>quests</dt><dd>3</dd></div>
-        <div><dt>short lessons</dt><dd>9</dd></div>
+        <div><dt>XP to earn</dt><dd>300</dd></div>
         <div><dt>badges</dt><dd>5</dd></div>
-        <div><dt>accounts needed</dt><dd>0</dd></div>
+        <div><dt>sign-ups</dt><dd>0</dd></div>
       </dl>
     </div>
 
@@ -73,7 +73,6 @@
       <div class="demo-text" aria-live="off"><span data-demo-text></span><span class="caret" aria-hidden="true"></span></div>
       <div class="demo-bars" data-demo-bars></div>
       <div class="demo-verdict" data-demo-verdict></div>
-      <p class="demo-foot">…which is why it can sound sure and still be wrong.</p>
     </div>
   </div>
 </section>
@@ -86,181 +85,108 @@
       <p class="spot-def" data-spot-def>When an AI tool states something false as if it were true, like a fake quote, statistic or source.</p>
     </div>
     <div class="spot-actions">
-      <button type="button" class="spot-next" data-spot-next>Next term →</button>
+      <button type="button" class="btn btn-ink" data-spot-next>Next term →</button>
       <a class="spot-all" href="glossary.html">All 22 terms</a>
     </div>
   </div>
 </section>
 
-<section class="section how">
-  <div class="wrap how-grid">
-    <div class="how-intro">
-      <p class="eyebrow">How it works</p>
-      <h2>Every quest runs on the same loop</h2>
-      <p>Short enough for one class period. Do the quests in any order.</p>
-    </div>
-    <ol class="loop">
-      <li><span class="loop-n">01</span><div><strong>Learn</strong><span>Three short lessons, about 3 minutes each.</span></div><em>+10 XP each</em></li>
-      <li><span class="loop-n coral">02</span><div><strong>Try</strong><span>A hands-on activity: run a model, build a prompt or make the call.</span></div><em>+30 XP</em></li>
-      <li><span class="loop-n sky">03</span><div><strong>Prove it</strong><span>A 4-question quiz with instant feedback.</span></div><em>+40 XP</em></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section route-band">
+<section class="section play-band">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Your quest map</p>
-      <h2>Three quests. One goal: AI Scholar.</h2>
+    <div class="sec-head center">
+      <p class="eyebrow">Warm-up</p>
+      <h2>Quick games. No reading required.</h2>
     </div>
-    <ol class="route">
-      <li class="stop" data-stop="q1">
-        <span class="num big">1</span>
-        <div class="stop-body">
-          <h3>Fundamentals</h3>
-          <p>What AI is, how models learn, and why chatbots make mistakes. Run a tiny language model yourself.</p>
-          <p class="stop-meta">~25 min · 3 lessons · Tiny model · Quiz</p>
+    <div class="games">
+      <div class="game" id="ai-or-not" aria-live="polite">
+        <div class="game-top">
+          <span class="game-title">AI or not AI?</span>
+          <span class="game-dots" data-dots></span>
         </div>
-        <div class="stop-side">
-          <div class="card-progress" data-quest-progress="q1"><div class="mini-bar"><div></div></div><span>0 / 100 XP</span></div>
-          <a class="btn btn-purple" href="fundamentals.html">Open quest 1</a>
+        <div class="game-stage">
+          <p class="game-q" data-q>Spam filter</p>
+          <p class="game-hint" data-hint>Does it learn from data, or just follow fixed rules?</p>
         </div>
-      </li>
-      <li class="stop" data-stop="q2">
-        <span class="num big coral">2</span>
-        <div class="stop-body">
-          <h3>Tools and prompting</h3>
-          <p>Pick the right tool, write a clear prompt, and catch a chatbot making things up.</p>
-          <p class="stop-meta">~25 min · 3 lessons · Prompt builder · Quiz</p>
+        <div class="game-btns" data-btns>
+          <button type="button" class="btn btn-big btn-lime" data-pick="1">AI</button>
+          <button type="button" class="btn btn-big btn-white" data-pick="0">Not AI</button>
         </div>
-        <div class="stop-side">
-          <div class="card-progress" data-quest-progress="q2"><div class="mini-bar"><div></div></div><span>0 / 100 XP</span></div>
-          <a class="btn btn-purple" href="tools.html">Open quest 2</a>
-        </div>
-      </li>
-      <li class="stop" data-stop="q3">
-        <span class="num big sky">3</span>
-        <div class="stop-body">
-          <h3>Ethical use</h3>
-          <p>Academic honesty, privacy, bias and citation. Make the call in real school situations.</p>
-          <p class="stop-meta">~25 min · 3 lessons · Scenarios · Quiz</p>
-        </div>
-        <div class="stop-side">
-          <div class="card-progress" data-quest-progress="q3"><div class="mini-bar"><div></div></div><span>0 / 100 XP</span></div>
-          <a class="btn btn-purple" href="ethics.html">Open quest 3</a>
-        </div>
-      </li>
-      <li class="stop finish">
-        <span class="num big ink">★</span>
-        <div class="stop-body">
-          <h3>AI Scholar</h3>
-          <p>Finish all three quests to unlock your certificate.</p>
-        </div>
-        <div class="stop-side"><a class="btn btn-ghost" href="dashboard.html">View dashboard</a></div>
-      </li>
-    </ol>
-  </div>
-</section>
+        <div class="game-result" data-result hidden></div>
+      </div>
 
-<section class="section ainot-band">
-  <div class="wrap ainot-grid">
-    <div class="ainot-intro">
-      <p class="eyebrow">Warm-up · 30 seconds</p>
-      <h2>AI or not AI?</h2>
-      <p>Sort each one. Not everything "smart" is AI.</p>
-      <p class="ainot-score" data-ainot-score aria-live="polite"></p>
+      <div class="game game-alt" id="myth-or-fact" aria-live="polite">
+        <div class="game-top">
+          <span class="game-title">Myth or fact?</span>
+          <span class="game-dots" data-dots></span>
+        </div>
+        <div class="game-stage">
+          <p class="game-q" data-q>"AI understands what it's saying."</p>
+          <p class="game-hint" data-hint>Tap your answer.</p>
+        </div>
+        <div class="game-btns" data-btns>
+          <button type="button" class="btn btn-big btn-coral" data-pick="0">Myth</button>
+          <button type="button" class="btn btn-big btn-lime" data-pick="1">Fact</button>
+        </div>
+        <div class="game-result" data-result hidden></div>
+      </div>
     </div>
-    <ul class="sorter" id="ai-or-not">
-      <li class="ainot-card" data-ai="1">
-        <span class="sort-name">Spam filter</span>
-        <span class="ainot-btns"><button type="button" class="sort-btn" data-guess="1">AI</button><button type="button" class="sort-btn" data-guess="0">Not AI</button></span>
-        <span class="ainot-why">AI. It learned what spam looks like from millions of emails.</span>
-      </li>
-      <li class="ainot-card" data-ai="0">
-        <span class="sort-name">Calculator</span>
-        <span class="ainot-btns"><button type="button" class="sort-btn" data-guess="1">AI</button><button type="button" class="sort-btn" data-guess="0">Not AI</button></span>
-        <span class="ainot-why">Not AI. It follows fixed math rules and never learns from data.</span>
-      </li>
-      <li class="ainot-card" data-ai="1">
-        <span class="sort-name">Face unlock</span>
-        <span class="ainot-btns"><button type="button" class="sort-btn" data-guess="1">AI</button><button type="button" class="sort-btn" data-guess="0">Not AI</button></span>
-        <span class="ainot-why">AI. A model learned what faces look like, then matches yours.</span>
-      </li>
-      <li class="ainot-card" data-ai="0">
-        <span class="sort-name">Alarm clock</span>
-        <span class="ainot-btns"><button type="button" class="sort-btn" data-guess="1">AI</button><button type="button" class="sort-btn" data-guess="0">Not AI</button></span>
-        <span class="ainot-why">Not AI. It rings at the time you set. No patterns, no learning.</span>
-      </li>
-      <li class="ainot-card" data-ai="1">
-        <span class="sort-name">"Recommended for you"</span>
-        <span class="ainot-btns"><button type="button" class="sort-btn" data-guess="1">AI</button><button type="button" class="sort-btn" data-guess="0">Not AI</button></span>
-        <span class="ainot-why">AI. It predicts what you'll like from what you and others watched.</span>
-      </li>
-      <li class="ainot-card" data-ai="0">
-        <span class="sort-name">Light on a timer</span>
-        <span class="ainot-btns"><button type="button" class="sort-btn" data-guess="1">AI</button><button type="button" class="sort-btn" data-guess="0">Not AI</button></span>
-        <span class="ainot-why">Not AI. A simple rule: on at 7, off at 11.</span>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section class="section myth-band">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Myth vs fact</p>
-      <h2>Things people get wrong about AI</h2>
-    </div>
-    <ol class="myth-list">
-      <li class="myth-row">
-        <p class="myth-q"><span class="tag coral">Myth</span>"AI understands what it's saying."</p>
-        <button type="button" class="reveal-btn" aria-expanded="false">Reveal the fact</button>
-        <p class="myth-a" hidden><span class="tag lime">Fact</span>It predicts likely words from patterns. It doesn't know whether they're true.</p>
-      </li>
-      <li class="myth-row">
-        <p class="myth-q"><span class="tag coral">Myth</span>"If a chatbot cites a source, the source is real."</p>
-        <button type="button" class="reveal-btn" aria-expanded="false">Reveal the fact</button>
-        <p class="myth-a" hidden><span class="tag lime">Fact</span>Chatbots can invent books, quotes and links. Open every source yourself.</p>
-      </li>
-      <li class="myth-row">
-        <p class="myth-q"><span class="tag coral">Myth</span>"AI detectors can prove someone cheated."</p>
-        <button type="button" class="reveal-btn" aria-expanded="false">Reveal the fact</button>
-        <p class="myth-a" hidden><span class="tag lime">Fact</span>Detectors are unreliable and can flag writing a student did on their own.</p>
-      </li>
-      <li class="myth-row">
-        <p class="myth-q"><span class="tag coral">Myth</span>"Using AI for school is always cheating."</p>
-        <button type="button" class="reveal-btn" aria-expanded="false">Reveal the fact</button>
-        <p class="myth-a" hidden><span class="tag lime">Fact</span>It depends on your teacher's rules. Used openly and honestly, it can help you learn.</p>
-      </li>
-    </ol>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="eyebrow">After NextGen AI, you can…</p>
-        <h2>Use AI with confidence, not guesswork</h2>
-        <ul class="outcomes">
-          <li><span class="num">✓</span><div><strong>Explain how AI works</strong>and why a confident answer can still be wrong.</div></li>
-          <li><span class="num coral">✓</span><div><strong>Get better results</strong>by picking the right tool, writing clear prompts and checking the output.</div></li>
-          <li><span class="num sky">✓</span><div><strong>Make the call</strong>on whether a use of AI is allowed, safe and honest, and cite it when it is.</div></li>
-        </ul>
-      </div>
-      <div class="badge-showcase">
-        <p class="eyebrow">Collect them all</p>
-        <div class="badge-row" data-home-badges></div>
-        <p class="small">Earn XP from lessons (10), activities (30) and quizzes (40). Climb from <strong>Explorer</strong> to <strong>Builder</strong>, <strong>Navigator</strong> and <strong>AI Scholar</strong>, then unlock your certificate.</p>
+    <div class="sec-head">
+      <p class="eyebrow">Pick a quest</p>
+      <h2>Three quests. One goal: AI Scholar.</h2>
+    </div>
+    <div class="route">
+      <a class="stop" data-stop="q1" href="fundamentals.html">
+        <span class="num big">1</span>
+        <span class="stop-body"><strong>Fundamentals</strong><span>How AI works and why it makes mistakes</span></span>
+        <span class="card-progress" data-quest-progress="q1"><span class="mini-bar"><span></span></span><span>0 / 100 XP</span></span>
+        <span class="stop-go" aria-hidden="true">→</span>
+      </a>
+      <a class="stop" data-stop="q2" href="tools.html">
+        <span class="num big coral">2</span>
+        <span class="stop-body"><strong>Tools and prompting</strong><span>Write clear prompts and catch AI mistakes</span></span>
+        <span class="card-progress" data-quest-progress="q2"><span class="mini-bar"><span></span></span><span>0 / 100 XP</span></span>
+        <span class="stop-go" aria-hidden="true">→</span>
+      </a>
+      <a class="stop" data-stop="q3" href="ethics.html">
+        <span class="num big sky">3</span>
+        <span class="stop-body"><strong>Ethical use</strong><span>Honesty, privacy, bias and citation</span></span>
+        <span class="card-progress" data-quest-progress="q3"><span class="mini-bar"><span></span></span><span>0 / 100 XP</span></span>
+        <span class="stop-go" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="loop-tabs" role="tablist" aria-label="How each quest works">
+      <span class="loop-label">Every quest:</span>
+      <button type="button" class="loop-tab" role="tab" aria-selected="true" data-tab="0"><b>1</b> Learn</button>
+      <button type="button" class="loop-tab" role="tab" aria-selected="false" data-tab="1"><b>2</b> Try</button>
+      <button type="button" class="loop-tab" role="tab" aria-selected="false" data-tab="2"><b>3</b> Prove it</button>
+      <p class="loop-panel" role="tabpanel" data-panel>Three short lessons, about 3 minutes each. <strong>+10 XP each</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="section goal-band">
+  <div class="wrap goal">
+    <div>
+      <p class="eyebrow">Collect them all</p>
+      <h2>Earn badges. Unlock your certificate.</h2>
+      <div class="level-path" aria-label="Levels">
+        <span>Explorer</span><i aria-hidden="true"></i><span>Builder</span><i aria-hidden="true"></i><span>Navigator</span><i aria-hidden="true"></i><span>AI Scholar</span>
       </div>
     </div>
+    <div class="badge-row" data-home-badges></div>
   </div>
 </section>
 
 <section class="section home-cta">
   <div class="wrap">
     <div class="cta-strip">
-      <a href="glossary.html"><span class="cta-k">Glossary</span><strong>22 AI terms in plain language</strong><span class="cta-arrow" aria-hidden="true">→</span></a>
+      <a href="glossary.html"><span class="cta-k">Glossary</span><strong>22 AI terms, plain language</strong><span class="cta-arrow" aria-hidden="true">→</span></a>
       <a href="teachers.html"><span class="cta-k">For teachers</span><strong>Timing, goals and discussion questions</strong><span class="cta-arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -274,6 +200,6 @@
       <p class="footer-links"><a href="teachers.html">Teacher guide</a><a href="about.html">About and credits</a><a href="#" data-doc="copyright">Copyright checklist</a><a href="#" data-doc="worklog">Work log</a></p>
     </div>
   </footer>
-  <script src="js/app.js?v=1796012509"></script>
+  <script src="js/app.js?v=1796013421"></script>
 </body>
 </html>

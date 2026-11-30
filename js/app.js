@@ -686,8 +686,8 @@
       var q = QUESTS.filter(function (x) { return x.id === el.getAttribute("data-quest-progress"); })[0];
       if (!q) return;
       var xp = questXP(q);
-      el.querySelector(".mini-bar > div").style.width = xp + "%";
-      el.querySelector("span").textContent = xp === 100 ? "Complete ✓" : xp + " / 100 XP";
+      el.querySelector(".mini-bar > *").style.width = xp + "%";
+      el.lastElementChild.textContent = xp === 100 ? "Complete ✓" : xp + " / 100 XP";
       el.classList.toggle("complete", xp === 100);
     });
   }
@@ -753,34 +753,86 @@
     });
   }
 
-  /* ---------- Home: AI or not AI ---------- */
-  function initAiOrNot() {
-    var root = document.getElementById("ai-or-not");
+  /* ---------- Home: one-at-a-time games ---------- */
+  function makeGame(id, items, rightMsg, wrongMsg) {
+    var root = document.getElementById(id);
     if (!root) return;
-    var scoreEl = document.querySelector("[data-ainot-score]");
-    var cards = root.querySelectorAll(".ainot-card");
-    function update() {
-      var answered = root.querySelectorAll(".ainot-card.answered").length;
-      var right = root.querySelectorAll(".ainot-card.right").length;
-      if (!answered) { scoreEl.textContent = ""; return; }
-      scoreEl.innerHTML = '<span class="big-score">' + right + " / " + answered + "</span>correct so far" +
-        (answered === cards.length ? (right === cards.length ? ". Perfect! You're ready for Quest 1." : ". The difference: AI learns patterns from data. Rules-only machines don't.") +
-          '<br><button type="button" class="sort-btn" data-ainot-reset style="margin-top:.8rem">Play again</button>' : "");
-      var r = scoreEl.querySelector("[data-ainot-reset]");
-      if (r) r.addEventListener("click", function () {
-        cards.forEach(function (c) { c.classList.remove("answered", "right", "wrong"); });
-        update();
-      });
+    var q = root.querySelector("[data-q]"), hint = root.querySelector("[data-hint]"), stage = root.querySelector(".game-stage");
+    var btns = root.querySelector("[data-btns]"), result = root.querySelector("[data-result]"), dots = root.querySelector("[data-dots]");
+    var i = 0, score = 0, marks = [];
+    var firstHint = hint.textContent;
+    function drawDots() {
+      dots.innerHTML = items.map(function (_, k) { return '<i class="' + (marks[k] || (k === i ? "now" : "")) + '"></i>'; }).join("");
     }
-    cards.forEach(function (c) {
-      c.querySelectorAll("[data-guess]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var ok = b.getAttribute("data-guess") === c.getAttribute("data-ai");
-          c.classList.add("answered", ok ? "right" : "wrong");
-          update();
-        });
+    function show() {
+      q.textContent = items[i].q;
+      hint.textContent = firstHint;
+      btns.hidden = false; result.hidden = true;
+      stage.classList.remove("swap"); void stage.offsetWidth; stage.classList.add("swap");
+      drawDots();
+    }
+    function finish() {
+      btns.hidden = true;
+      q.textContent = score + " / " + items.length;
+      hint.textContent = score === items.length ? "Perfect score!" : score >= items.length - 1 ? "So close. Nice work!" : "Good start. The quests will help!";
+      result.className = "game-result " + (score >= items.length - 1 ? "ok" : "no");
+      result.innerHTML = "<div>Done!<span>Ready for the real thing?</span></div>" +
+        '<button type="button" class="btn btn-white" data-again>Play again</button>';
+      result.hidden = false;
+      result.querySelector("[data-again]").addEventListener("click", function () { i = 0; score = 0; marks = []; show(); });
+      stage.classList.remove("swap"); void stage.offsetWidth; stage.classList.add("swap");
+    }
+    btns.querySelectorAll("[data-pick]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var ok = b.getAttribute("data-pick") === String(items[i].a);
+        if (ok) score++;
+        marks[i] = ok ? "ok" : "no";
+        drawDots();
+        btns.hidden = true;
+        result.className = "game-result " + (ok ? "ok" : "no");
+        result.innerHTML = "<div>" + (ok ? rightMsg : wrongMsg) + "<span>" + items[i].why + "</span></div>" +
+          '<button type="button" class="btn btn-white" data-next>' + (i < items.length - 1 ? "Next →" : "See score") + "</button>";
+        result.hidden = false;
+        var nx = result.querySelector("[data-next]");
+        nx.addEventListener("click", function () { i++; if (i < items.length) show(); else finish(); });
+        nx.focus();
       });
     });
+    show();
+  }
+  function initGames() {
+    makeGame("ai-or-not", [
+      { q: "Spam filter", a: 1, why: "It learned what spam looks like from millions of emails." },
+      { q: "Calculator", a: 0, why: "It follows fixed math rules. It never learns from data." },
+      { q: "Face unlock", a: 1, why: "A model learned what faces look like, then matches yours." },
+      { q: "Alarm clock", a: 0, why: "It rings at the time you set. No learning involved." },
+      { q: "“Recommended for you”", a: 1, why: "It predicts what you'll like from what you and others watched." },
+      { q: "Light on a timer", a: 0, why: "A simple rule: on at 7, off at 11." }
+    ], "Correct!", "Not quite.");
+    makeGame("myth-or-fact", [
+      { q: "“AI understands what it's saying.”", a: 0, why: "Myth. It predicts likely words. It doesn't know if they're true." },
+      { q: "“Chatbots can make up sources that don't exist.”", a: 1, why: "Fact. Always open and check every source." },
+      { q: "“AI detectors can prove someone cheated.”", a: 0, why: "Myth. Detectors are unreliable and can flag human writing." },
+      { q: "“AI can be unfair if its training data is.”", a: 1, why: "Fact. That's called bias." },
+      { q: "“Using AI for school is always cheating.”", a: 0, why: "Myth. It depends on your teacher's rules and honest use." }
+    ], "You got it!", "Not quite.");
+    // loop tabs
+    var panel = document.querySelector("[data-panel]");
+    if (panel) {
+      var texts = [
+        "Three short lessons, about 3 minutes each. <strong>+10 XP each</strong>",
+        "A hands-on activity: run a model, build a prompt or make the call. <strong>+30 XP</strong>",
+        "A 4-question quiz with instant feedback. <strong>+40 XP</strong>"
+      ];
+      var tabs = document.querySelectorAll(".loop-tab");
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          tabs.forEach(function (x) { x.setAttribute("aria-selected", "false"); });
+          t.setAttribute("aria-selected", "true");
+          panel.innerHTML = texts[+t.getAttribute("data-tab")];
+        });
+      });
+    }
   }
 
   /* ---------- Home: quest map + badges ---------- */
@@ -794,8 +846,7 @@
       st.classList.toggle("complete", xp === 100);
       st.classList.remove("next");
       if (xp < 100 && !nextSet) { st.classList.add("next"); nextSet = true; }
-      var btn = st.querySelector(".btn");
-      btn.textContent = xp === 100 ? "Review quest" : xp > 0 ? "Continue quest" : "Open quest " + q.id.slice(1);
+
     });
     var row = document.querySelector("[data-home-badges]");
     if (row) row.innerHTML = BADGES.map(function (b) {
@@ -836,31 +887,6 @@
       };
       document.querySelector("[data-spot-next]").addEventListener("click", function () { si = (si + 1) % list.length; showSpot(); });
       showSpot();
-    }
-    document.querySelectorAll(".myth-row").forEach(function (row) {
-      var btn = row.querySelector(".reveal-btn"), ans = row.querySelector(".myth-a");
-      btn.addEventListener("click", function () {
-        var open = ans.hidden;
-        ans.hidden = !open;
-        btn.setAttribute("aria-expanded", open ? "true" : "false");
-        btn.textContent = open ? "Hide" : "Reveal the fact";
-      });
-    });
-    // scroll reveal (home only)
-    if (document.querySelector(".home-hero") && !isCalm() && "IntersectionObserver" in window) {
-      var targets = document.querySelector(".home-hero").parentElement.querySelectorAll(".sec-head, .how-intro, .loop li, .stop, .ainot-intro, .ainot-card, .myth-row, .outcomes li, .badge-showcase, .cta-strip");
-      document.documentElement.classList.add("reveal-on");
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.12 });
-      targets.forEach(function (t, i) {
-        t.classList.add("reveal");
-        t.style.transitionDelay = (i % 4) * 70 + "ms";
-        io.observe(t);
-      });
-      setTimeout(function () { targets.forEach(function (t) { t.classList.add("in"); }); }, 4000);
     }
   }
   function renderResume() {
@@ -972,7 +998,7 @@
     initTermPopups();
     initA11y();
     initHomeDemo();
-    initAiOrNot();
+    initGames();
     initHomeExtras();
     renderAll();
   });
