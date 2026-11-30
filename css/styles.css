@@ -17,7 +17,7 @@
   --container: 1080px;
   --shadow: 8px 8px 0 var(--ink);
   --font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --display: "Syne", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --display: "Schibsted Grotesk", "Atkinson Hyperlegible", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -32,7 +32,7 @@ body {
 }
 img { max-width: 100%; }
 a { color: var(--purple); }
-h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.12; margin: 0 0 .5em; letter-spacing: -.01em; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.08; margin: 0 0 .5em; letter-spacing: -.025em; }
 .logo, .num, .pct, .cert-name, .gl-item h2, .lesson summary { font-family: var(--display); }
 h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
 h3 { font-size: 1.3rem; }
@@ -411,7 +411,7 @@ html.a11y-contrast .site-footer { background: #fff; }
    ========================================================= */
 .home-hero { background: var(--purple); color: var(--white); padding: 4.2rem 2rem 4.6rem; border-bottom: 2.5px solid var(--ink); }
 .home-hero-grid { max-width: var(--container); margin: 0 auto; display: grid; grid-template-columns: 1.05fr .95fr; gap: 3.5rem; align-items: center; }
-.home-hero h1 { font-size: clamp(2.4rem, 5vw, 4.1rem); line-height: 1.04; margin: .35em 0 .4em; }
+.home-hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.4rem); line-height: 1.04; margin: .35em 0 .4em; }
 .home-hero .hl { white-space: nowrap; }
 .home-hero .lead { font-size: 1.2rem; color: #ebe7ff; max-width: 34rem; margin-bottom: 1.8rem; }
 .home-hero .actions { display: flex; gap: 1.6rem; align-items: center; flex-wrap: wrap; }
