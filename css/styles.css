@@ -14,7 +14,7 @@
   --good: #1f8a4c;
   --bad: #c2391b;
   --radius: 22px;
-  --container: 1140px;
+  --container: 1080px;
   --shadow: 8px 8px 0 var(--ink);
   --font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Syne", "Atkinson Hyperlegible", system-ui, sans-serif;
@@ -48,7 +48,7 @@ p { margin: 0 0 1em; }
 main :focus-visible { outline-color: var(--purple); }
 
 /* ---------- Header ---------- */
-.site-header { background: var(--purple); color: var(--white); padding: 18px 2rem 0; }
+.site-header { background: var(--purple); color: var(--white); padding: 18px clamp(1rem, 4vw, 3rem) 0; }
 .site-header .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .logo { color: var(--white); text-decoration: none; font-weight: 700; font-size: 1.35rem; display: inline-flex; align-items: center; gap: 6px; }
 .logo span { background: var(--lime); color: var(--ink); border-radius: 8px; padding: 0 8px; }
@@ -84,7 +84,7 @@ main :focus-visible { outline-color: var(--purple); }
 
 /* ---------- Layout ---------- */
 main { display: block; }
-.section { padding: 3.5rem 2rem; }
+.section { padding: 4rem clamp(1.1rem, 4vw, 3rem); }
 .wrap { max-width: var(--container); margin: 0 auto; }
 .narrow { max-width: 820px; margin: 0 auto; }
 .section.alt { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
