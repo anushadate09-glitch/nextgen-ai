@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Schibsted+Grotesk:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=1796013421">
+  <link rel="stylesheet" href="css/styles.css?v=1796013669">
   <script>try{var a=JSON.parse(localStorage.getItem("nextgenai-a11y")||"{}");for(var k in a)if(a[k])document.documentElement.classList.add("a11y-"+k)}catch(e){}</script>
 </head>
 <body>
@@ -56,23 +56,28 @@
       </div>
       <p class="resume" data-resume hidden><span data-resume-text></span></p>
       <dl class="hero-stats">
-        <div><dt>quests</dt><dd>3</dd></div>
-        <div><dt>XP to earn</dt><dd>300</dd></div>
-        <div><dt>badges</dt><dd>5</dd></div>
+        <div><dt>quests</dt><dd data-count="3">3</dd></div>
+        <div><dt>XP to earn</dt><dd data-count="300">300</dd></div>
+        <div><dt>badges</dt><dd data-count="5">5</dd></div>
         <div><dt>sign-ups</dt><dd>0</dd></div>
       </dl>
     </div>
 
-    <div class="demo" aria-label="Live demo: how a chatbot predicts the next word">
+    <div class="demo" aria-label="Interactive demo: you pick the next word like a chatbot">
       <div class="demo-top">
         <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>Inside a chatbot</span>
+        <span>You be the chatbot</span>
         <span class="demo-live">Live</span>
       </div>
-      <p class="demo-label">It writes by predicting the next word…</p>
-      <div class="demo-text" aria-live="off"><span data-demo-text></span><span class="caret" aria-hidden="true"></span></div>
+      <p class="demo-label" data-demo-label>Watch the sentence…</p>
+      <div class="demo-text" aria-live="polite"><span data-demo-text></span><span class="caret" aria-hidden="true"></span></div>
       <div class="demo-bars" data-demo-bars></div>
-      <div class="demo-verdict" data-demo-verdict></div>
+      <div class="demo-timer" aria-hidden="true"><span data-demo-timer></span></div>
+      <div class="demo-verdict" data-demo-verdict aria-live="polite"></div>
+      <div class="demo-foot">
+        <span class="demo-steps" data-demo-steps></span>
+        <button type="button" class="btn btn-ink demo-next" data-demo-next hidden>Next sentence →</button>
+      </div>
     </div>
   </div>
 </section>
@@ -200,6 +205,6 @@
       <p class="footer-links"><a href="teachers.html">Teacher guide</a><a href="about.html">About and credits</a><a href="#" data-doc="copyright">Copyright checklist</a><a href="#" data-doc="worklog">Work log</a></p>
     </div>
   </footer>
-  <script src="js/app.js?v=1796013421"></script>
+  <script src="js/app.js?v=1796013669"></script>
 </body>
 </html>

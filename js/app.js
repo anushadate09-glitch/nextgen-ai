@@ -693,63 +693,116 @@
   }
 
 
-  /* ---------- Home: live next-word demo ---------- */
+  /* ---------- Home: interactive next-word demo ---------- */
   function initHomeDemo() {
     var textEl = document.querySelector("[data-demo-text]");
     if (!textEl) return;
     var bars = document.querySelector("[data-demo-bars]");
     var verdict = document.querySelector("[data-demo-verdict]");
+    var label = document.querySelector("[data-demo-label]");
+    var timer = document.querySelector("[data-demo-timer]");
+    var nextBtn = document.querySelector("[data-demo-next]");
+    var steps = document.querySelector("[data-demo-steps]");
     var EX = [
-      { p: "The mitochondria is the", o: [["powerhouse", 71], ["center", 17], ["engine", 8]], r: " of the cell.", v: ["ok", "✓ Likely, and true"] },
-      { p: "The first person to walk on Mars was", o: [["Neil", 46], ["Buzz", 22], ["Elon", 13]], r: " Armstrong.", v: ["warn", "False. Sounds likely, but no one has walked on Mars."] },
-      { p: "Photosynthesis turns sunlight into", o: [["energy", 58], ["sugar", 27], ["food", 11]], r: " for the plant.", v: ["ok", "✓ Likely, and true"] }
+      { p: "The first person to walk on Mars was", o: [["Neil", 46], ["Buzz", 22], ["Elon", 13]], r: { Neil: " Armstrong.", Buzz: " Aldrin.", Elon: " Musk." },
+        v: function (w, top) { return ["warn", "False! " + (top ? "That was the most likely word, but " : "Sounds possible, but ") + "no one has ever walked on Mars. The model only knows which words usually go together."]; } },
+      { p: "The mitochondria is the", o: [["powerhouse", 71], ["center", 17], ["engine", 8]], r: { powerhouse: " of the cell.", center: " of the cell.", engine: " of the cell." },
+        v: function (w, top) { return top ? ["ok", "Most likely, and true. Here, the likely answer is also the right one."] : ["mid", "Less likely. The model picks “powerhouse” 71% of the time, because that phrase shows up so often online."]; } },
+      { p: "Photosynthesis turns sunlight into", o: [["energy", 58], ["sugar", 27], ["food", 11]], r: { energy: " for the plant.", sugar: " for the plant.", food: " for the plant." },
+        v: function (w, top) { return ["ok", "All three are reasonable here. Likely words aren't always wrong, which is why mistakes are hard to spot!"]; } }
     ];
-    var timers = [];
+    var timers = [], idx = 0, picked = false, interacted = false;
     function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-    function calm() {
-      if (document.documentElement.classList.contains("a11y-calm")) return true;
-      try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+    function clearAll() { timers.forEach(clearTimeout); timers = []; }
+    function drawSteps() { steps.innerHTML = EX.map(function (_, k) { return '<i class="' + (k === idx ? "now" : "") + '"></i>'; }).join(""); }
+    function startTimer(ms) {
+      timer.style.transition = "none"; timer.style.width = "100%"; void timer.offsetWidth;
+      if (isCalm()) { timer.style.width = "0"; return; }
+      timer.style.transition = "width " + ms + "ms linear"; timer.style.width = "0%";
     }
-    function drawBars(ex, filled, pick) {
-      bars.innerHTML = ex.o.map(function (o, i) {
-        return '<div class="dbar' + (filled ? " show" : "") + (pick && i === 0 ? " pick" : "") + '"><span>' + o[0] + '</span><div class="track"><div class="fill" style="width:' + (filled ? o[1] : 0) + '%"></div></div><span>' + o[1] + "%</span></div>";
+    function choose(k) {
+      if (picked) return;
+      picked = true; clearAll();
+      var ex = EX[idx], w = ex.o[k][0], top = k === 0;
+      timer.style.transition = "none"; timer.style.width = "0";
+      bars.querySelectorAll(".dbar").forEach(function (b, j) {
+        b.disabled = true;
+        b.classList.toggle("pick", j === k);
+        b.classList.toggle("dim", j !== k);
+      });
+      textEl.innerHTML = ex.p + ' <span class="w-new pop">' + w + "</span>";
+      later(function () {
+        textEl.innerHTML = ex.p + ' <span class="w-new">' + w + "</span>" + ex.r[w];
+        var v = ex.v(w, top);
+        verdict.innerHTML = '<span class="verdict ' + v[0] + '">' + v[1] + "</span>";
+        label.textContent = top ? "You picked what a chatbot would pick." : "A chatbot usually picks the top word.";
+        nextBtn.hidden = false;
+        if (!interacted) later(function () { go(idx + 1); }, v[0] === "warn" ? 5200 : 4200);
+      }, 450);
+    }
+    function go(i) {
+      clearAll();
+      idx = (i + EX.length) % EX.length; picked = false;
+      var ex = EX[idx];
+      drawSteps();
+      textEl.textContent = ""; verdict.innerHTML = ""; nextBtn.hidden = true;
+      label.textContent = "Watch the sentence…";
+      bars.innerHTML = ex.o.map(function (o, k) {
+        return '<button type="button" class="dbar" data-k="' + k + '"><span>' + o[0] + '</span><span class="track"><span class="fill"></span></span><span>' + o[1] + "%</span></button>";
       }).join("");
-    }
-    function showStatic(ex) {
-      textEl.innerHTML = ex.p + ' <span class="w-new">' + ex.o[0][0] + "</span>" + ex.r;
-      drawBars(ex, true, true);
-      verdict.innerHTML = '<span class="verdict ' + ex.v[0] + '">' + ex.v[1] + "</span>";
-    }
-    function play(i) {
-      var ex = EX[i % EX.length];
-      if (calm()) { showStatic(EX[1]); return; }
-      textEl.textContent = "";
-      verdict.innerHTML = "";
-      drawBars(ex, false, false);
+      bars.querySelectorAll(".dbar").forEach(function (b) {
+        b.addEventListener("click", function () { interacted = true; choose(+b.getAttribute("data-k")); });
+      });
+      var showOptions = function () {
+        label.innerHTML = "<strong>Your turn:</strong> tap the next word";
+        bars.querySelectorAll(".dbar").forEach(function (b, k) {
+          later(function () { b.classList.add("show"); b.querySelector(".fill").style.width = ex.o[k][1] + "%"; }, k * 140);
+        });
+        if (!interacted) { startTimer(5000); later(function () { choose(0); }, 5000); }
+      };
+      if (isCalm()) { textEl.textContent = ex.p; showOptions(); return; }
       var n = 0;
       (function type() {
-        n++;
-        textEl.textContent = ex.p.slice(0, n);
-        if (n < ex.p.length) later(type, 38);
-        else later(function () {
-          bars.querySelectorAll(".dbar").forEach(function (b, k) {
-            later(function () { b.classList.add("show"); b.querySelector(".fill").style.width = ex.o[k][1] + "%"; }, k * 180);
-          });
-          later(function () {
-            bars.querySelector(".dbar").classList.add("pick");
-            textEl.innerHTML = ex.p + ' <span class="w-new">' + ex.o[0][0] + "</span>";
-            later(function () {
-              textEl.innerHTML = ex.p + ' <span class="w-new">' + ex.o[0][0] + "</span>" + ex.r;
-              verdict.innerHTML = '<span class="verdict ' + ex.v[0] + '">' + ex.v[1] + "</span>";
-              later(function () { play(i + 1); }, ex.v[0] === "warn" ? 4200 : 2800);
-            }, 700);
-          }, 1100);
-        }, 350);
+        n++; textEl.textContent = ex.p.slice(0, n);
+        if (n < ex.p.length) later(type, 34); else later(showOptions, 250);
       })();
     }
-    play(0);
-    document.querySelectorAll("[data-a11y]").forEach(function (cb) {
-      cb.addEventListener("change", function () { timers.forEach(clearTimeout); timers = []; play(0); });
+    nextBtn.addEventListener("click", function () { interacted = true; go(idx + 1); });
+    go(0);
+  }
+
+  /* ---------- Home: count-up stats, staggered pops ---------- */
+  function initHomeMotion() {
+    if (!document.querySelector(".home-hero")) return;
+    if (!isCalm()) {
+      document.querySelectorAll("[data-count]").forEach(function (el) {
+        var end = +el.getAttribute("data-count"), t0 = null;
+        el.textContent = "0";
+        function step(ts) {
+          if (!t0) t0 = ts;
+          var k = Math.min(1, (ts - t0) / 1100);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(step);
+        }
+        setTimeout(function () { requestAnimationFrame(step); }, 300);
+      });
+    }
+    // pop things in when they scroll into view (content is visible without JS)
+    if (isCalm() || !("IntersectionObserver" in window)) return;
+    var groups = [".stop", ".hb", ".loop-tab", ".game", ".level-path span", ".cta-strip a"];
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("popped");
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.2 });
+    groups.forEach(function (sel) {
+      document.querySelectorAll(".home-hero ~ * " + sel + ", .home-hero ~ " + sel).forEach(function (el, i) {
+        el.classList.add("pop-ready");
+        el.style.animationDelay = (i % 6) * 90 + "ms";
+        io.observe(el);
+      });
     });
   }
 
@@ -774,6 +827,7 @@
     function finish() {
       btns.hidden = true;
       q.textContent = score + " / " + items.length;
+      if (score === items.length) confetti();
       hint.textContent = score === items.length ? "Perfect score!" : score >= items.length - 1 ? "So close. Nice work!" : "Good start. The quests will help!";
       result.className = "game-result " + (score >= items.length - 1 ? "ok" : "no");
       result.innerHTML = "<div>Done!<span>Ready for the real thing?</span></div>" +
@@ -789,6 +843,8 @@
         marks[i] = ok ? "ok" : "no";
         drawDots();
         btns.hidden = true;
+        root.classList.remove("shake", "bump"); void root.offsetWidth;
+        if (!isCalm()) root.classList.add(ok ? "bump" : "shake");
         result.className = "game-result " + (ok ? "ok" : "no");
         result.innerHTML = "<div>" + (ok ? rightMsg : wrongMsg) + "<span>" + items[i].why + "</span></div>" +
           '<button type="button" class="btn btn-white" data-next>' + (i < items.length - 1 ? "Next →" : "See score") + "</button>";
@@ -848,6 +904,8 @@
       if (xp < 100 && !nextSet) { st.classList.add("next"); nextSet = true; }
 
     });
+    var lvl = levelName(totalXP());
+    document.querySelectorAll(".level-path span").forEach(function (sp) { sp.classList.toggle("current", sp.textContent === lvl); });
     var row = document.querySelector("[data-home-badges]");
     if (row) row.innerHTML = BADGES.map(function (b) {
       var e = b.test();
@@ -1001,5 +1059,6 @@
     initGames();
     initHomeExtras();
     renderAll();
+    initHomeMotion();
   });
 })();
