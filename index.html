@@ -44,49 +44,159 @@
   </header>
 
   <main id="main">
-<section class="hero">
-  <h1>Level up your <span class="hl">AI skills</span></h1>
-  <p class="lead">Three quests. 300 XP. Learn how AI works and how to use it honestly.</p>
-  <div class="actions">
-    <a class="btn btn-lime" href="fundamentals.html" data-next-quest>Start quest 1</a>
-    <a class="link-light" href="dashboard.html">See my progress</a>
+<section class="home-hero">
+  <span class="deco deco-1" aria-hidden="true"></span>
+  <span class="deco deco-2" aria-hidden="true"></span>
+  <span class="deco deco-3" aria-hidden="true"></span>
+  <div class="home-hero-grid">
+    <div class="home-hero-copy">
+      <p class="pill-tag"><span class="dot" aria-hidden="true"></span> An AI learning portal for grades 9–12</p>
+      <h1>Level up your <span class="hl">AI skills</span></h1>
+      <p class="lead">Learn how AI actually works, use it like a pro, and know when it's allowed. Three quests, 300 XP, zero sign-ups.</p>
+      <div class="actions">
+        <a class="btn btn-lime" href="fundamentals.html" data-next-quest>Start quest 1</a>
+        <a class="link-light" href="dashboard.html">See my progress</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>3</strong><span>quests</span></li>
+        <li><strong>9</strong><span>short lessons</span></li>
+        <li><strong>5</strong><span>badges</span></li>
+        <li><strong>0</strong><span>accounts needed</span></li>
+      </ul>
+    </div>
+
+    <div class="demo" aria-label="Live demo: how a chatbot predicts the next word">
+      <div class="demo-top">
+        <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Inside a chatbot</span>
+        <span class="demo-live"><span class="dot" aria-hidden="true"></span> live</span>
+      </div>
+      <p class="demo-label">It writes by predicting the next word…</p>
+      <div class="demo-text" aria-live="off"><span data-demo-text></span><span class="caret" aria-hidden="true"></span></div>
+      <div class="demo-bars" data-demo-bars></div>
+      <div class="demo-verdict" data-demo-verdict></div>
+      <p class="demo-foot">…which is why it can sound sure and still be wrong.</p>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <h2>Your quest map</h2>
-    <div class="cards">
-      <article class="card">
-        <span class="num">1</span>
+    <div class="sec-head">
+      <p class="eyebrow">Your quest map</p>
+      <h2>Three quests. Any order. One goal: AI Scholar.</h2>
+    </div>
+    <ol class="quest-map">
+      <li class="stop" data-stop="q1">
+        <span class="num big">1</span>
         <h3>Fundamentals</h3>
         <p>What AI is, how models learn, and why chatbots make mistakes. Run a tiny language model yourself.</p>
+        <ul class="stop-chips"><li>3 lessons</li><li>Tiny model</li><li>Quiz</li></ul>
         <div class="card-progress" data-quest-progress="q1"><div class="mini-bar"><div></div></div><span>0 / 100 XP</span></div>
         <a class="btn btn-purple" href="fundamentals.html">Open quest 1</a>
-      </article>
-      <article class="card">
-        <span class="num coral">2</span>
+      </li>
+      <li class="stop" data-stop="q2">
+        <span class="num big coral">2</span>
         <h3>Tools and prompting</h3>
-        <p>Pick the right kind of tool, write a clear prompt, and check the answer.</p>
+        <p>Pick the right tool, write a clear prompt, and catch a chatbot making things up.</p>
+        <ul class="stop-chips"><li>3 lessons</li><li>Prompt builder</li><li>Quiz</li></ul>
         <div class="card-progress" data-quest-progress="q2"><div class="mini-bar"><div></div></div><span>0 / 100 XP</span></div>
         <a class="btn btn-purple" href="tools.html">Open quest 2</a>
-      </article>
-      <article class="card">
-        <span class="num sky">3</span>
+      </li>
+      <li class="stop" data-stop="q3">
+        <span class="num big sky">3</span>
         <h3>Ethical use</h3>
-        <p>Academic honesty, privacy, bias and citation. Make the call in study situations.</p>
+        <p>Academic honesty, privacy, bias and citation. Make the call in real school situations.</p>
+        <ul class="stop-chips"><li>3 lessons</li><li>Scenarios</li><li>Quiz</li></ul>
         <div class="card-progress" data-quest-progress="q3"><div class="mini-bar"><div></div></div><span>0 / 100 XP</span></div>
         <a class="btn btn-purple" href="ethics.html">Open quest 3</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section ainot-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Warm-up · 30 seconds</p>
+      <h2>AI or not AI?</h2>
+      <p>Tap your guess for each one. Not everything "smart" is AI.</p>
+    </div>
+    <div class="ainot" id="ai-or-not">
+      <article class="ainot-card" data-ai="1">
+        <span class="ainot-icon" aria-hidden="true">📧</span>
+        <h3>Spam filter</h3>
+        <div class="ainot-btns"><button type="button" class="chip" data-guess="1">AI</button><button type="button" class="chip" data-guess="0">Not AI</button></div>
+        <p class="ainot-why">AI. It learned what spam looks like from millions of emails.</p>
+      </article>
+      <article class="ainot-card" data-ai="0">
+        <span class="ainot-icon" aria-hidden="true">🧮</span>
+        <h3>Calculator</h3>
+        <div class="ainot-btns"><button type="button" class="chip" data-guess="1">AI</button><button type="button" class="chip" data-guess="0">Not AI</button></div>
+        <p class="ainot-why">Not AI. It follows fixed math rules and never learns from data.</p>
+      </article>
+      <article class="ainot-card" data-ai="1">
+        <span class="ainot-icon" aria-hidden="true">🔓</span>
+        <h3>Face unlock</h3>
+        <div class="ainot-btns"><button type="button" class="chip" data-guess="1">AI</button><button type="button" class="chip" data-guess="0">Not AI</button></div>
+        <p class="ainot-why">AI. A model learned what faces look like, then matches yours.</p>
+      </article>
+      <article class="ainot-card" data-ai="0">
+        <span class="ainot-icon" aria-hidden="true">⏰</span>
+        <h3>Alarm clock</h3>
+        <div class="ainot-btns"><button type="button" class="chip" data-guess="1">AI</button><button type="button" class="chip" data-guess="0">Not AI</button></div>
+        <p class="ainot-why">Not AI. It rings at the time you set. No patterns, no learning.</p>
+      </article>
+      <article class="ainot-card" data-ai="1">
+        <span class="ainot-icon" aria-hidden="true">🎬</span>
+        <h3>"Recommended for you"</h3>
+        <div class="ainot-btns"><button type="button" class="chip" data-guess="1">AI</button><button type="button" class="chip" data-guess="0">Not AI</button></div>
+        <p class="ainot-why">AI. It predicts what you'll like from what you and others watched.</p>
+      </article>
+      <article class="ainot-card" data-ai="0">
+        <span class="ainot-icon" aria-hidden="true">💡</span>
+        <h3>Light on a timer</h3>
+        <div class="ainot-btns"><button type="button" class="chip" data-guess="1">AI</button><button type="button" class="chip" data-guess="0">Not AI</button></div>
+        <p class="ainot-why">Not AI. A simple rule: on at 7, off at 11.</p>
       </article>
     </div>
+    <p class="ainot-score" data-ainot-score aria-live="polite"></p>
+  </div>
+</section>
 
-    <h2 style="margin-top:3rem">How you earn XP</h2>
-    <p class="narrow" style="margin:0">Each quest is a learning module worth 100 XP: three lessons (10 each), one activity (30) and one quiz (40). Finish quests to unlock badges and move from Explorer to AI Scholar. No account is needed. Progress is saved only in this browser.</p>
-
-    <div class="panel next-quest home-teacher">
-      <div><strong>Teachers:</strong> see timing, learning goals and discussion questions for each quest.</div>
-      <a class="btn btn-purple" href="teachers.html">Teacher guide →</a>
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">After NextGen AI, you can…</p>
+        <h2>Use AI with confidence, not guesswork</h2>
+        <ul class="outcomes">
+          <li><span class="num">✓</span><div><strong>Explain how AI works</strong>and why a confident answer can still be wrong.</div></li>
+          <li><span class="num coral">✓</span><div><strong>Get better results</strong>by picking the right tool, writing clear prompts and checking the output.</div></li>
+          <li><span class="num sky">✓</span><div><strong>Make the call</strong>on whether a use of AI is allowed, safe and honest, and cite it when it is.</div></li>
+        </ul>
+      </div>
+      <div class="badge-showcase">
+        <p class="eyebrow">Collect them all</p>
+        <div class="badge-row" data-home-badges></div>
+        <p class="small">Earn XP from lessons (10), activities (30) and quizzes (40). Climb from <strong>Explorer</strong> to <strong>Builder</strong>, <strong>Navigator</strong> and <strong>AI Scholar</strong>, then unlock your certificate.</p>
+      </div>
     </div>
+  </div>
+</section>
+
+<section class="section home-cta">
+  <div class="wrap cta-grid">
+    <a class="cta-card" href="glossary.html">
+      <span class="cta-icon" aria-hidden="true">Aa</span>
+      <span><strong>AI glossary</strong>22 terms in plain language, from algorithm to training data.</span>
+      <span class="cta-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="cta-card" href="teachers.html">
+      <span class="cta-icon coral" aria-hidden="true">✎</span>
+      <span><strong>For teachers</strong>Timing, learning goals and discussion questions for each quest.</span>
+      <span class="cta-arrow" aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
 

@@ -651,6 +651,7 @@
     renderQuizzes();
     renderDashboard(justEarned || []);
     renderHomeProgress();
+    renderHomeMap();
     renderCertificate();
   }
 
@@ -688,6 +689,118 @@
       el.querySelector("span").textContent = xp === 100 ? "Complete ✓" : xp + " / 100 XP";
       el.classList.toggle("complete", xp === 100);
     });
+  }
+
+
+  /* ---------- Home: live next-word demo ---------- */
+  function initHomeDemo() {
+    var textEl = document.querySelector("[data-demo-text]");
+    if (!textEl) return;
+    var bars = document.querySelector("[data-demo-bars]");
+    var verdict = document.querySelector("[data-demo-verdict]");
+    var EX = [
+      { p: "The mitochondria is the", o: [["powerhouse", 71], ["center", 17], ["engine", 8]], r: " of the cell.", v: ["ok", "✓ Likely, and true"] },
+      { p: "The first person to walk on Mars was", o: [["Neil", 46], ["Buzz", 22], ["Elon", 13]], r: " Armstrong.", v: ["warn", "⚠ Sounds likely, but false. No one has walked on Mars."] },
+      { p: "Photosynthesis turns sunlight into", o: [["energy", 58], ["sugar", 27], ["food", 11]], r: " for the plant.", v: ["ok", "✓ Likely, and true"] }
+    ];
+    var timers = [];
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function calm() {
+      if (document.documentElement.classList.contains("a11y-calm")) return true;
+      try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+    }
+    function drawBars(ex, filled, pick) {
+      bars.innerHTML = ex.o.map(function (o, i) {
+        return '<div class="dbar' + (filled ? " show" : "") + (pick && i === 0 ? " pick" : "") + '"><span>' + o[0] + '</span><div class="track"><div class="fill" style="width:' + (filled ? o[1] : 0) + '%"></div></div><span>' + o[1] + "%</span></div>";
+      }).join("");
+    }
+    function showStatic(ex) {
+      textEl.innerHTML = ex.p + ' <span class="w-new">' + ex.o[0][0] + "</span>" + ex.r;
+      drawBars(ex, true, true);
+      verdict.innerHTML = '<span class="verdict ' + ex.v[0] + '">' + ex.v[1] + "</span>";
+    }
+    function play(i) {
+      var ex = EX[i % EX.length];
+      if (calm()) { showStatic(EX[1]); return; }
+      textEl.textContent = "";
+      verdict.innerHTML = "";
+      drawBars(ex, false, false);
+      var n = 0;
+      (function type() {
+        n++;
+        textEl.textContent = ex.p.slice(0, n);
+        if (n < ex.p.length) later(type, 38);
+        else later(function () {
+          bars.querySelectorAll(".dbar").forEach(function (b, k) {
+            later(function () { b.classList.add("show"); b.querySelector(".fill").style.width = ex.o[k][1] + "%"; }, k * 180);
+          });
+          later(function () {
+            bars.querySelector(".dbar").classList.add("pick");
+            textEl.innerHTML = ex.p + ' <span class="w-new">' + ex.o[0][0] + "</span>";
+            later(function () {
+              textEl.innerHTML = ex.p + ' <span class="w-new">' + ex.o[0][0] + "</span>" + ex.r;
+              verdict.innerHTML = '<span class="verdict ' + ex.v[0] + '">' + ex.v[1] + "</span>";
+              later(function () { play(i + 1); }, ex.v[0] === "warn" ? 4200 : 2800);
+            }, 700);
+          }, 1100);
+        }, 350);
+      })();
+    }
+    play(0);
+    document.querySelectorAll("[data-a11y]").forEach(function (cb) {
+      cb.addEventListener("change", function () { timers.forEach(clearTimeout); timers = []; play(0); });
+    });
+  }
+
+  /* ---------- Home: AI or not AI ---------- */
+  function initAiOrNot() {
+    var root = document.getElementById("ai-or-not");
+    if (!root) return;
+    var scoreEl = document.querySelector("[data-ainot-score]");
+    var cards = root.querySelectorAll(".ainot-card");
+    function update() {
+      var answered = root.querySelectorAll(".ainot-card.answered").length;
+      var right = root.querySelectorAll(".ainot-card.right").length;
+      if (!answered) { scoreEl.textContent = ""; return; }
+      scoreEl.innerHTML = right + " / " + answered + " correct" +
+        (answered === cards.length ? (right === cards.length ? " · Perfect! You're ready for Quest 1." : " · The difference: AI learns patterns from data. Rules-only machines don't.") +
+          ' <button type="button" class="chip" data-ainot-reset style="color:#fff;border-color:rgba(255,255,255,.6);background:transparent">Play again</button>' : "");
+      var r = scoreEl.querySelector("[data-ainot-reset]");
+      if (r) r.addEventListener("click", function () {
+        cards.forEach(function (c) { c.classList.remove("answered", "right", "wrong"); });
+        update();
+      });
+    }
+    cards.forEach(function (c) {
+      c.querySelectorAll("[data-guess]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var ok = b.getAttribute("data-guess") === c.getAttribute("data-ai");
+          c.classList.add("answered", ok ? "right" : "wrong");
+          update();
+        });
+      });
+    });
+  }
+
+  /* ---------- Home: quest map + badges ---------- */
+  function renderHomeMap() {
+    var stops = document.querySelectorAll(".stop[data-stop]");
+    if (!stops.length) return;
+    var nextSet = false;
+    stops.forEach(function (st) {
+      var q = QUESTS.filter(function (x) { return x.id === st.getAttribute("data-stop"); })[0];
+      var xp = questXP(q);
+      st.classList.toggle("complete", xp === 100);
+      st.classList.remove("next");
+      if (xp < 100 && !nextSet) { st.classList.add("next"); nextSet = true; }
+      var btn = st.querySelector(".btn");
+      btn.textContent = xp === 100 ? "Review quest" : xp > 0 ? "Continue quest" : "Open quest " + q.id.slice(1);
+    });
+    var row = document.querySelector("[data-home-badges]");
+    if (row) row.innerHTML = BADGES.map(function (b) {
+      var e = b.test();
+      return '<div class="hb' + (e ? " earned" : "") + '" title="' + b.desc + '"><div class="ic" aria-hidden="true">' + b.icon + "</div>" + b.name + "</div>";
+    }).join("");
   }
 
   /* ---------- Certificate ---------- */
@@ -786,6 +899,8 @@
     initGlossary();
     initTermPopups();
     initA11y();
+    initHomeDemo();
+    initAiOrNot();
     renderAll();
   });
 })();
