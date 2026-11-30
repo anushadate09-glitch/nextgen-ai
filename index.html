@@ -51,11 +51,15 @@
   <div class="home-hero-grid">
     <div class="home-hero-copy">
       <p class="pill-tag"><span class="dot" aria-hidden="true"></span> An AI learning portal for grades 9–12</p>
-      <h1>Level up your <span class="hl">AI skills</span></h1>
+      <h1>Level up your <span class="hl rot" data-rotate="AI skills|prompt game|fact-checking|AI ethics">AI skills</span></h1>
       <p class="lead">Learn how AI actually works, use it like a pro, and know when it's allowed. Three quests, 300 XP, zero sign-ups.</p>
       <div class="actions">
         <a class="btn btn-lime" href="fundamentals.html" data-next-quest>Start quest 1</a>
         <a class="link-light" href="dashboard.html">See my progress</a>
+      </div>
+      <div class="resume" data-resume hidden>
+        <span class="resume-badge" aria-hidden="true">⚡</span>
+        <span data-resume-text></span>
       </div>
       <ul class="hero-stats">
         <li><strong>3</strong><span>quests</span></li>
@@ -80,6 +84,26 @@
   </div>
 </section>
 
+<div class="ticker" aria-label="AI terms you'll learn">
+  <div class="ticker-track" data-ticker></div>
+</div>
+
+<section class="section how">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">How it works</p>
+      <h2>Every quest has the same simple loop</h2>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="step-ic" aria-hidden="true">📖</span><strong>Learn</strong><span>Three short lessons, about 3 minutes each. Open one, read it, check it off.</span><em>+10 XP each</em></li>
+      <li class="step-arrow" aria-hidden="true">→</li>
+      <li class="step"><span class="step-ic coral" aria-hidden="true">🧪</span><strong>Try</strong><span>A hands-on activity: run a model, build a prompt or make the call.</span><em>+30 XP</em></li>
+      <li class="step-arrow" aria-hidden="true">→</li>
+      <li class="step"><span class="step-ic sky" aria-hidden="true">🏆</span><strong>Prove it</strong><span>A 4-question quiz with instant feedback. Pass to finish the quest.</span><em>+40 XP</em></li>
+    </ol>
+  </div>
+</section>
+
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
@@ -91,7 +115,7 @@
         <span class="num big">1</span>
         <h3>Fundamentals</h3>
         <p>What AI is, how models learn, and why chatbots make mistakes. Run a tiny language model yourself.</p>
-        <ul class="stop-chips"><li>3 lessons</li><li>Tiny model</li><li>Quiz</li></ul>
+        <ul class="stop-chips"><li>~25 min</li><li>3 lessons</li><li>Tiny model</li><li>Quiz</li></ul>
         <div class="card-progress" data-quest-progress="q1"><div class="mini-bar"><div></div></div><span>0 / 100 XP</span></div>
         <a class="btn btn-purple" href="fundamentals.html">Open quest 1</a>
       </li>
@@ -99,7 +123,7 @@
         <span class="num big coral">2</span>
         <h3>Tools and prompting</h3>
         <p>Pick the right tool, write a clear prompt, and catch a chatbot making things up.</p>
-        <ul class="stop-chips"><li>3 lessons</li><li>Prompt builder</li><li>Quiz</li></ul>
+        <ul class="stop-chips"><li>~25 min</li><li>3 lessons</li><li>Prompt builder</li><li>Quiz</li></ul>
         <div class="card-progress" data-quest-progress="q2"><div class="mini-bar"><div></div></div><span>0 / 100 XP</span></div>
         <a class="btn btn-purple" href="tools.html">Open quest 2</a>
       </li>
@@ -107,7 +131,7 @@
         <span class="num big sky">3</span>
         <h3>Ethical use</h3>
         <p>Academic honesty, privacy, bias and citation. Make the call in real school situations.</p>
-        <ul class="stop-chips"><li>3 lessons</li><li>Scenarios</li><li>Quiz</li></ul>
+        <ul class="stop-chips"><li>~25 min</li><li>3 lessons</li><li>Scenarios</li><li>Quiz</li></ul>
         <div class="card-progress" data-quest-progress="q3"><div class="mini-bar"><div></div></div><span>0 / 100 XP</span></div>
         <a class="btn btn-purple" href="ethics.html">Open quest 3</a>
       </li>
@@ -161,6 +185,42 @@
       </article>
     </div>
     <p class="ainot-score" data-ainot-score aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="section myth-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Myth vs fact</p>
+      <h2>Things people get wrong about AI</h2>
+      <p>Tap a card to flip it.</p>
+    </div>
+    <div class="myths">
+      <button type="button" class="myth" aria-pressed="false">
+        <span class="myth-inner">
+          <span class="myth-face front"><em>Myth</em>"AI understands what it's saying."</span>
+          <span class="myth-face back"><em>Fact</em>It predicts likely words from patterns. It doesn't know whether they're true.</span>
+        </span>
+      </button>
+      <button type="button" class="myth" aria-pressed="false">
+        <span class="myth-inner">
+          <span class="myth-face front"><em>Myth</em>"If a chatbot cites a source, the source is real."</span>
+          <span class="myth-face back"><em>Fact</em>Chatbots can invent books, quotes and links. Open every source yourself.</span>
+        </span>
+      </button>
+      <button type="button" class="myth" aria-pressed="false">
+        <span class="myth-inner">
+          <span class="myth-face front"><em>Myth</em>"AI detectors can prove someone cheated."</span>
+          <span class="myth-face back"><em>Fact</em>Detectors are unreliable and can flag writing a student did on their own.</span>
+        </span>
+      </button>
+      <button type="button" class="myth" aria-pressed="false">
+        <span class="myth-inner">
+          <span class="myth-face front"><em>Myth</em>"Using AI for school is always cheating."</span>
+          <span class="myth-face back"><em>Fact</em>It depends on your teacher's rules. Used openly and honestly, it can help you learn.</span>
+        </span>
+      </button>
+    </div>
   </div>
 </section>
 

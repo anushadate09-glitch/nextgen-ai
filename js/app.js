@@ -652,6 +652,7 @@
     renderDashboard(justEarned || []);
     renderHomeProgress();
     renderHomeMap();
+    renderResume();
     renderCertificate();
   }
 
@@ -803,6 +804,64 @@
     }).join("");
   }
 
+
+  /* ---------- Home v2: rotating word, resume card, ticker, myths, reveal ---------- */
+  function isCalm() {
+    if (document.documentElement.classList.contains("a11y-calm")) return true;
+    try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+  }
+  function initHomeExtras() {
+    var rot = document.querySelector("[data-rotate]");
+    if (rot) {
+      var words = rot.getAttribute("data-rotate").split("|"), wi = 0;
+      setInterval(function () {
+        if (isCalm()) return;
+        rot.classList.add("out");
+        setTimeout(function () { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove("out"); }, 260);
+      }, 2600);
+    }
+    var tick = document.querySelector("[data-ticker]");
+    if (tick) {
+      var html = GLOSSARY.map(function (g) {
+        var href = PAGE_HREF.glossary + (PAGE_HREF.glossary.charAt(0) === "#" ? "" : "#term-" + slug(g.t));
+        return '<a href="' + href + '">' + g.t + "</a>";
+      }).join("");
+      tick.innerHTML = html + html.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
+    }
+    document.querySelectorAll(".myth").forEach(function (m) {
+      m.addEventListener("click", function () {
+        m.setAttribute("aria-pressed", m.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      });
+    });
+    // scroll reveal (home only)
+    if (document.querySelector(".home-hero") && !isCalm() && "IntersectionObserver" in window) {
+      var targets = document.querySelector(".home-hero").parentElement.querySelectorAll(".sec-head, .step, .stop, .ainot-card, .myth, .outcomes li, .badge-showcase, .cta-card");
+      document.documentElement.classList.add("reveal-on");
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      targets.forEach(function (t, i) {
+        t.classList.add("reveal");
+        t.style.transitionDelay = (i % 4) * 70 + "ms";
+        io.observe(t);
+      });
+      setTimeout(function () { targets.forEach(function (t) { t.classList.add("in"); }); }, 4000);
+    }
+  }
+  function renderResume() {
+    var box = document.querySelector("[data-resume]");
+    if (!box) return;
+    var xp = totalXP();
+    if (!xp) { box.hidden = true; return; }
+    box.hidden = false;
+    var next = LEVELS.filter(function (l) { return l[0] > xp; })[0];
+    box.querySelector("[data-resume-text]").innerHTML = next
+      ? "Welcome back, <strong>" + levelName(xp) + "</strong>. Just <strong>" + (next[0] - xp) + " XP</strong> to " + next[1] + "."
+      : "You're an <strong>AI Scholar</strong>. Your certificate is ready on the Dashboard.";
+  }
+
   /* ---------- Certificate ---------- */
   function renderCertificate() {
     var cert = document.getElementById("cert");
@@ -901,6 +960,7 @@
     initA11y();
     initHomeDemo();
     initAiOrNot();
+    initHomeExtras();
     renderAll();
   });
 })();
