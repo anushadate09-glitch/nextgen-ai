@@ -454,14 +454,27 @@ html.a11y-contrast .site-footer { background: #fff; }
 @keyframes popin { from { transform: scale(.9); opacity: 0; } }
 .demo-foot { margin: .6rem 0 0; font-size: .9rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: .8rem; }
 
-/* word band (replaces ticker) */
-.ticker { background: var(--lime); border-bottom: 2.5px solid var(--ink); padding: 1.1rem 2rem; }
-.ticker-track { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: .6rem 1rem; flex-wrap: wrap; }
-.ticker-label { font-family: var(--display); font-weight: 800; font-size: 1.05rem; margin-right: .6rem; }
-.ticker a { color: var(--ink); text-decoration: none; font-weight: 700; padding: .3rem .85rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--white); font-size: .95rem; }
-.ticker a:hover { background: var(--ink); color: var(--lime); }
-.ticker .more { margin-left: .2rem; background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding-right: 0; }
-.ticker .more:hover { background: transparent; color: var(--purple); }
+/* term spotlight */
+.spotlight { background: var(--lime); border-bottom: 2.5px solid var(--ink); padding: 2rem 2rem; }
+.spot-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 11rem 1fr auto; gap: 1rem 2.4rem; align-items: center; }
+.spot-k { margin: 0; font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; line-height: 1.4; }
+.spot-k span { display: block; font-family: var(--display); font-size: 1.6rem; letter-spacing: 0; text-transform: none; }
+.spot-main { border-left: 2.5px solid var(--ink); padding-left: 2.4rem; min-height: 5.6rem; display: flex; flex-direction: column; justify-content: center; }
+.spot-term { margin: 0 0 .25rem; font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+.spot-def { margin: 0; font-size: 1.12rem; max-width: 46rem; }
+.spot-main.swap { animation: popin .35s ease; }
+.spot-actions { display: flex; flex-direction: column; gap: .6rem; align-items: stretch; }
+.spot-next { font: inherit; font-weight: 700; cursor: pointer; background: var(--ink); color: var(--lime); border: 2.5px solid var(--ink); border-radius: 999px; padding: .7rem 1.4rem; box-shadow: 4px 4px 0 var(--purple); white-space: nowrap; }
+.spot-next:hover { background: var(--purple); color: var(--white); }
+.spot-next:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--purple); }
+.spot-all { text-align: center; color: var(--ink); font-weight: 700; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .spot-inner { grid-template-columns: 1fr; gap: 1rem; }
+  .spot-k span { display: inline; font-size: 1rem; margin-left: .4rem; }
+  .spot-main { border-left: 0; padding-left: 0; border-top: 2.5px solid var(--ink); padding-top: 1rem; }
+  .spot-actions { flex-direction: row; align-items: center; gap: 1.2rem; }
+  .spotlight { padding: 1.6rem 1.1rem; }
+}
 
 /* section heads */
 .sec-head { max-width: 60rem; margin-bottom: 2.2rem; }

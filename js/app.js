@@ -820,18 +820,22 @@
         setTimeout(function () { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove("out"); }, 260);
       }, 2600);
     }
-    var tick = document.querySelector("[data-ticker]");
-    if (tick) {
-      var pick = ["Token", "Model", "Training data", "Hallucination", "Bias", "Prompt", "Deepfake", "Disclosure"];
-      var html = '<span class="ticker-label">Words you\'ll own:</span>';
-      pick.forEach(function (name) {
-        var g = GLOSSARY.filter(function (x) { return x.t === name; })[0];
-        if (!g) return;
-        var href = PAGE_HREF.glossary + (PAGE_HREF.glossary.charAt(0) === "#" ? "" : "#term-" + slug(g.t));
-        html += '<a href="' + href + '" title="' + g.d.replace(/"/g, "&quot;") + '">' + g.t + "</a>";
-      });
-      html += '<a class="more" href="' + PAGE_HREF.glossary + '">All ' + GLOSSARY.length + " terms →</a>";
-      tick.innerHTML = html;
+    var spotTerm = document.querySelector("[data-spot-term]");
+    if (spotTerm) {
+      var order = ["Hallucination", "Token", "Training data", "Bias", "Prompt", "Model", "AI detector", "Deepfake", "Disclosure", "Large language model (LLM)"];
+      var list = order.map(function (n) { return GLOSSARY.filter(function (g) { return g.t === n; })[0]; }).filter(Boolean);
+      var si = 0;
+      var main = document.querySelector(".spot-main");
+      var countEl = document.querySelector("[data-spot-count]");
+      var showSpot = function () {
+        var g = list[si];
+        spotTerm.textContent = g.t;
+        document.querySelector("[data-spot-def]").textContent = g.d;
+        countEl.textContent = (si + 1) + " / " + list.length;
+        main.classList.remove("swap"); void main.offsetWidth; main.classList.add("swap");
+      };
+      document.querySelector("[data-spot-next]").addEventListener("click", function () { si = (si + 1) % list.length; showSpot(); });
+      showSpot();
     }
     document.querySelectorAll(".myth-row").forEach(function (row) {
       var btn = row.querySelector(".reveal-btn"), ans = row.querySelector(".myth-a");
