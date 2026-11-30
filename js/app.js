@@ -789,7 +789,7 @@
     }
     // pop things in when they scroll into view (content is visible without JS)
     if (isCalm() || !("IntersectionObserver" in window)) return;
-    var groups = [".stop", ".hb", ".loop-tab", ".game", ".level-path span", ".cta-strip a"];
+    var groups = [".stop", ".loop-tabs", ".game", ".fact-tile", ".sticker", ".level-path span", ".cta-strip a", ".goal .badge-row"];
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
@@ -856,7 +856,26 @@
     });
     show();
   }
+  function initFacts() {
+    var el = document.querySelector("[data-fact]");
+    if (!el) return;
+    var facts = [
+      "Your phone's keyboard suggestions are a tiny next-word predictor, just like a chatbot.",
+      "Chatbots don't read whole words. They read tokens, which are often pieces of words.",
+      "The word \u201Crobot\u201D comes from a 1920 Czech play called R.U.R.",
+      "The term \u201Cartificial intelligence\u201D was first used in 1955, in a proposal for a summer research project at Dartmouth.",
+      "AI image generators learn from millions of images, so they can copy the biases in them too.",
+      "A chatbot doesn't search for the truth. It predicts which words are likely to come next."
+    ];
+    var i = 0;
+    document.querySelector("[data-fact-next]").addEventListener("click", function () {
+      i = (i + 1) % facts.length;
+      el.textContent = facts[i];
+      el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap");
+    });
+  }
   function initGames() {
+    initFacts();
     makeGame("ai-or-not", [
       { q: "Spam filter", a: 1, why: "It learned what spam looks like from millions of emails." },
       { q: "Calculator", a: 0, why: "It follows fixed math rules. It never learns from data." },

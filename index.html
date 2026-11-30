@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Schibsted+Grotesk:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=1796013669">
+  <link rel="stylesheet" href="css/styles.css?v=1796013888">
   <script>try{var a=JSON.parse(localStorage.getItem("nextgenai-a11y")||"{}");for(var k in a)if(a[k])document.documentElement.classList.add("a11y-"+k)}catch(e){}</script>
 </head>
 <body>
@@ -98,8 +98,8 @@
 
 <section class="section play-band">
   <div class="wrap">
-    <div class="sec-head center">
-      <p class="eyebrow">Warm-up</p>
+    <div class="sec-head">
+      <p class="sticker lime">Warm-up zone</p>
       <h2>Quick games. No reading required.</h2>
     </div>
     <div class="games">
@@ -134,14 +134,20 @@
         </div>
         <div class="game-result" data-result hidden></div>
       </div>
+
+      <div class="fact-tile" aria-live="polite">
+        <p class="sticker coral small-sticker">Did you know?</p>
+        <p class="fact-text" data-fact>Your phone's keyboard suggestions are a tiny next-word predictor, just like a chatbot.</p>
+        <button type="button" class="btn btn-ink" data-fact-next>Another fact</button>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section quest-band">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Pick a quest</p>
+      <p class="sticker sky">Pick a quest</p>
       <h2>Three quests. One goal: AI Scholar.</h2>
     </div>
     <div class="route">
@@ -178,7 +184,7 @@
 <section class="section goal-band">
   <div class="wrap goal">
     <div>
-      <p class="eyebrow">Collect them all</p>
+      <p class="sticker white">Collect them all</p>
       <h2>Earn badges. Unlock your certificate.</h2>
       <div class="level-path" aria-label="Levels">
         <span>Explorer</span><i aria-hidden="true"></i><span>Builder</span><i aria-hidden="true"></i><span>Navigator</span><i aria-hidden="true"></i><span>AI Scholar</span>
@@ -205,6 +211,6 @@
       <p class="footer-links"><a href="teachers.html">Teacher guide</a><a href="about.html">About and credits</a><a href="#" data-doc="copyright">Copyright checklist</a><a href="#" data-doc="worklog">Work log</a></p>
     </div>
   </footer>
-  <script src="js/app.js?v=1796013669"></script>
+  <script src="js/app.js?v=1796013888"></script>
 </body>
 </html>
