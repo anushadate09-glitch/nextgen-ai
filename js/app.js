@@ -586,11 +586,11 @@
 
   /* ---------- Dashboard ---------- */
   var BADGES = [
-    { icon: "🚀", name: "First Step", desc: "Earn your first XP", test: function () { return totalXP() > 0; } },
-    { icon: "🧠", name: "Model Maker", desc: "Finish the Fundamentals quest", test: function () { return questXP(QUESTS[0]) === 100; } },
-    { icon: "🛠️", name: "Prompt Pro", desc: "Finish the Tools quest", test: function () { return questXP(QUESTS[1]) === 100; } },
-    { icon: "⚖️", name: "Fair Player", desc: "Finish the Ethics quest", test: function () { return questXP(QUESTS[2]) === 100; } },
-    { icon: "🎓", name: "AI Scholar", desc: "Earn all 300 XP", test: function () { return totalXP() === MAX_XP; } }
+    { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h12l-2.5 4 2.5 4H5"/></svg>', name: "First Step", desc: "Earn your first XP", test: function () { return totalXP() > 0; } },
+    { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>', name: "Model Maker", desc: "Finish the Fundamentals quest", test: function () { return questXP(QUESTS[0]) === 100; } },
+    { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>', name: "Prompt Pro", desc: "Finish the Tools quest", test: function () { return questXP(QUESTS[1]) === 100; } },
+    { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg>', name: "Fair Player", desc: "Finish the Ethics quest", test: function () { return questXP(QUESTS[2]) === 100; } },
+    { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>', name: "AI Scholar", desc: "Earn all 300 XP", test: function () { return totalXP() === MAX_XP; } }
   ];
   function renderDashboard(justEarned) {
     var dash = document.getElementById("dash-quests");
@@ -701,7 +701,7 @@
     var verdict = document.querySelector("[data-demo-verdict]");
     var EX = [
       { p: "The mitochondria is the", o: [["powerhouse", 71], ["center", 17], ["engine", 8]], r: " of the cell.", v: ["ok", "✓ Likely, and true"] },
-      { p: "The first person to walk on Mars was", o: [["Neil", 46], ["Buzz", 22], ["Elon", 13]], r: " Armstrong.", v: ["warn", "⚠ Sounds likely, but false. No one has walked on Mars."] },
+      { p: "The first person to walk on Mars was", o: [["Neil", 46], ["Buzz", 22], ["Elon", 13]], r: " Armstrong.", v: ["warn", "False. Sounds likely, but no one has walked on Mars."] },
       { p: "Photosynthesis turns sunlight into", o: [["energy", 58], ["sugar", 27], ["food", 11]], r: " for the plant.", v: ["ok", "✓ Likely, and true"] }
     ];
     var timers = [];
@@ -763,9 +763,9 @@
       var answered = root.querySelectorAll(".ainot-card.answered").length;
       var right = root.querySelectorAll(".ainot-card.right").length;
       if (!answered) { scoreEl.textContent = ""; return; }
-      scoreEl.innerHTML = right + " / " + answered + " correct" +
-        (answered === cards.length ? (right === cards.length ? " · Perfect! You're ready for Quest 1." : " · The difference: AI learns patterns from data. Rules-only machines don't.") +
-          ' <button type="button" class="chip" data-ainot-reset style="color:#fff;border-color:rgba(255,255,255,.6);background:transparent">Play again</button>' : "");
+      scoreEl.innerHTML = '<span class="big-score">' + right + " / " + answered + "</span>correct so far" +
+        (answered === cards.length ? (right === cards.length ? ". Perfect! You're ready for Quest 1." : ". The difference: AI learns patterns from data. Rules-only machines don't.") +
+          '<br><button type="button" class="sort-btn" data-ainot-reset style="margin-top:.8rem">Play again</button>' : "");
       var r = scoreEl.querySelector("[data-ainot-reset]");
       if (r) r.addEventListener("click", function () {
         cards.forEach(function (c) { c.classList.remove("answered", "right", "wrong"); });
@@ -822,20 +822,29 @@
     }
     var tick = document.querySelector("[data-ticker]");
     if (tick) {
-      var html = GLOSSARY.map(function (g) {
+      var pick = ["Token", "Model", "Training data", "Hallucination", "Bias", "Prompt", "Deepfake", "Disclosure"];
+      var html = '<span class="ticker-label">Words you\'ll own:</span>';
+      pick.forEach(function (name) {
+        var g = GLOSSARY.filter(function (x) { return x.t === name; })[0];
+        if (!g) return;
         var href = PAGE_HREF.glossary + (PAGE_HREF.glossary.charAt(0) === "#" ? "" : "#term-" + slug(g.t));
-        return '<a href="' + href + '">' + g.t + "</a>";
-      }).join("");
-      tick.innerHTML = html + html.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
+        html += '<a href="' + href + '" title="' + g.d.replace(/"/g, "&quot;") + '">' + g.t + "</a>";
+      });
+      html += '<a class="more" href="' + PAGE_HREF.glossary + '">All ' + GLOSSARY.length + " terms →</a>";
+      tick.innerHTML = html;
     }
-    document.querySelectorAll(".myth").forEach(function (m) {
-      m.addEventListener("click", function () {
-        m.setAttribute("aria-pressed", m.getAttribute("aria-pressed") === "true" ? "false" : "true");
+    document.querySelectorAll(".myth-row").forEach(function (row) {
+      var btn = row.querySelector(".reveal-btn"), ans = row.querySelector(".myth-a");
+      btn.addEventListener("click", function () {
+        var open = ans.hidden;
+        ans.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.textContent = open ? "Hide" : "Reveal the fact";
       });
     });
     // scroll reveal (home only)
     if (document.querySelector(".home-hero") && !isCalm() && "IntersectionObserver" in window) {
-      var targets = document.querySelector(".home-hero").parentElement.querySelectorAll(".sec-head, .step, .stop, .ainot-card, .myth, .outcomes li, .badge-showcase, .cta-card");
+      var targets = document.querySelector(".home-hero").parentElement.querySelectorAll(".sec-head, .how-intro, .loop li, .stop, .ainot-intro, .ainot-card, .myth-row, .outcomes li, .badge-showcase, .cta-strip");
       document.documentElement.classList.add("reveal-on");
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
